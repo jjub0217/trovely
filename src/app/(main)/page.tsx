@@ -9,6 +9,7 @@ import { isAdmin } from "@/lib/auth";
 import { DEMO_MODE } from "@/lib/demo";
 import { isAiSearchPublic } from "@/lib/ai-search/limits";
 import { AiSearchNotice } from "@/components/ai-search-notice";
+import { DemoNotice } from "@/components/demo-notice";
 
 const SearchBar = nextDynamic(() => import("@/components/search-bar").then((m) => m.SearchBar));
 const CategoryFilter = nextDynamic(() => import("@/components/category-filter").then((m) => m.CategoryFilter));
@@ -45,6 +46,8 @@ export default async function HomePage({
         visitedReels={stats.visitedReels}
         showAiSettings={!DEMO_MODE && isAiSearchPublic()}
       />
+      {/* 데모 주소에서만: 예시 콘텐츠 안내와 운영 서비스 주소 */}
+      {DEMO_MODE && <DemoNotice />}
       {/* 공개 전 7일 공지(서버 전용 환경변수 AI_SEARCH_NOTICE="true"일 때) */}
       {!DEMO_MODE && process.env.AI_SEARCH_NOTICE === "true" && <AiSearchNotice />}
       <Suspense>
