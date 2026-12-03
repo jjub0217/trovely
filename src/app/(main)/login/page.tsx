@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 import { GoogleOAuthButton } from "@/components/google-oauth-button";
 import { KakaoOAuthButton } from "@/components/kakao-oauth-button";
@@ -53,7 +54,9 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-col justify-center min-h-screen px-8">
-      <h1 className="text-2xl font-bold text-purple-100 text-center mb-8">Trovely</h1>
+      <h1 className="mb-8 flex justify-center">
+        <Image src="/logo.svg" alt="Trovely" width={160} height={71} priority />
+      </h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <input
@@ -63,9 +66,9 @@ export default function LoginPage() {
             onBlur={() => setEmailTouched(true)}
             placeholder="이메일"
             required
-            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
           />
-          {emailError && <p className="text-red-400 text-xs mt-1.5 px-1">{emailError}</p>}
+          {emailError && <p className="text-red-300 text-xs mt-1.5 px-1">{emailError}</p>}
         </div>
         <input
           type="password"
@@ -73,13 +76,13 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="비밀번호"
           required
-          className="bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+          className="bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
         />
-        {error && <p className="text-red-400 text-sm">{error}</p>}
+        {error && <p className="text-red-300 text-sm">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="bg-purple-600 py-3 rounded-xl text-sm font-semibold disabled:opacity-50"
+          className="bg-brand text-brand-ink py-3 rounded-xl text-sm font-semibold disabled:opacity-50"
         >
           {loading ? "로그인 중..." : "로그인"}
         </button>
@@ -99,7 +102,7 @@ export default function LoginPage() {
       </p>
       <p className="text-center text-sm text-gray-400 mt-3">
         계정이 없으신가요?{" "}
-        <Link href="/signup" className="text-purple-400 hover:underline">
+        <Link href="/signup" className="text-brand hover:underline">
           회원가입
         </Link>
       </p>

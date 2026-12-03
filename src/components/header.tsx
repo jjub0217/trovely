@@ -22,14 +22,12 @@ export function Header({
   return (
     <>
       <div className="flex justify-between items-center px-6 py-4 border-b border-gray-800">
-        <Link href="/" aria-label="Trovely" className="flex items-center gap-2">
-          <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8" />
-          <span className="text-lg font-bold tracking-tight text-purple-100">
-            Trovely
-          </span>
+        <Link href="/" aria-label="Trovely" className="-my-2 -ml-3 flex items-center">
+          {/* 텍스트 로고 SVG는 바탕 소나무색(#1F3A32)을 포함한다. 앱 바탕(gray-900)과 같은 색이라 경계 없이 보인다. */}
+          <Image src="/logo.svg" alt="" width={91} height={40} priority />
         </Link>
         <div className="flex items-center gap-3">
-          <Link href="/reels/new" className="bg-purple-600 px-4 py-2 rounded-lg text-sm">
+          <Link href="/reels/new" className="bg-brand text-brand-ink px-4 py-2 rounded-lg text-sm">
             + 추가
           </Link>
           <button onClick={() => setSidebarOpen(true)} className="text-gray-400 hover:text-gray-200">

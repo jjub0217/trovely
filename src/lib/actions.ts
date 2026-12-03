@@ -26,6 +26,7 @@ import {
   getMockReels,
   getMockReel,
   getMockCategories,
+  getMockCategoriesWithCount,
   getMockTags,
   getMockUserStats,
   getMockUserEmail,
@@ -324,6 +325,23 @@ export async function getCategories() {
     where: { userId },
     orderBy: { name: "asc" },
   });
+}
+
+/** 카테고리 관리 화면용: 카테고리마다 저장된 콘텐츠 개수를 함께 돌려준다 */
+export async function getCategoriesWithCount() {
+  if (DEMO_MODE) return getMockCategoriesWithCount();
+  const userId = await requireAuth();
+  const categories = await prisma.category.findMany({
+    where: { userId },
+    orderBy: { name: "asc" },
+    include: { _count: { select: { reels: true } } },
+  });
+
+  return categories.map((category) => ({
+    id: category.id,
+    name: category.name,
+    reelCount: category._count.reels,
+  }));
 }
 
 export async function getTags() {

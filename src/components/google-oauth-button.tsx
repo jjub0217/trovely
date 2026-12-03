@@ -38,7 +38,7 @@ export function GoogleOAuthButton({ next }: { next?: string } = {}) {
         <GoogleIcon />
         {loading ? "이동 중..." : "Google로 계속하기"}
       </button>
-      {error && <p className="text-red-400 text-xs mt-1.5 px-1">{error}</p>}
+      {error && <p className="text-red-300 text-xs mt-1.5 px-1">{error}</p>}
     </div>
   );
 }

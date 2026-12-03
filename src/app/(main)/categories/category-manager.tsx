@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Pencil, Trash2 } from "lucide-react";
 import { CategoryOption } from "@/types";
 import { createCategory, updateCategory, deleteCategory } from "@/lib/actions";
 
-export function CategoryManager({ categories }: { categories: CategoryOption[] }) {
+export function CategoryManager({ categories }: { categories: (CategoryOption & { reelCount: number })[] }) {
   const router = useRouter();
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
@@ -73,7 +74,7 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
     <div className="p-6 space-y-6">
       {/* 새 카테고리 추가 */}
       <div className="space-y-2">
-        <label className="text-xs text-gray-400 font-semibold">새 카테고리 추가</label>
+        <label className="text-xs text-gray-400">새 카테고리</label>
         <div className="flex gap-2">
           <input
             type="text"
@@ -84,13 +85,13 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
             }}
             onKeyDown={(e) => e.key === "Enter" && handleCreate()}
             enterKeyHint="done"
-            placeholder="카테고리명 입력..."
-            className="flex-1 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+            placeholder="카테고리 이름"
+            className="flex-1 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
           />
           <button
             onClick={handleCreate}
             disabled={creating}
-            className="bg-purple-600 px-4 py-3 rounded-xl text-sm font-semibold shrink-0"
+            className="bg-brand text-brand-ink px-4 py-3 rounded-xl text-sm font-semibold shrink-0"
           >
             {creating ? "추가 중..." : "추가"}
           </button>
@@ -99,17 +100,15 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
 
       {/* 카테고리 목록 */}
       <div className="space-y-2">
-        <label className="text-xs text-gray-400 font-semibold">
-          카테고리 목록 ({categories.length}개)
-        </label>
+        <p className="text-xs text-gray-400">카테고리 {categories.length}개</p>
         {categories.length === 0 ? (
           <p className="text-gray-500 text-sm py-4 text-center">등록된 카테고리가 없습니다</p>
         ) : (
-          <div className="space-y-2">
+          <div>
             {categories.map((cat) => (
               <div
                 key={cat.id}
-                className="bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 flex items-center justify-between"
+                className="flex min-h-12 items-center justify-between gap-2 border-b border-gray-800 py-1"
               >
                 {editingId === cat.id ? (
                   <div className="flex gap-2 flex-1 items-center">
@@ -122,13 +121,13 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
                       }}
                       onKeyDown={(e) => e.key === "Enter" && handleUpdate()}
                       enterKeyHint="done"
-                      className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-purple-500"
+                      className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-brand"
                       autoFocus
                     />
                     <button
                       onClick={handleUpdate}
                       disabled={saving}
-                      className="text-purple-400 text-sm font-semibold"
+                      className="text-brand text-sm font-semibold"
                     >
                       {saving ? "저장 중..." : "저장"}
                     </button>
@@ -141,20 +140,24 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
                   </div>
                 ) : (
                   <>
-                    <span className="text-sm text-gray-100">{cat.name}</span>
-                    <div className="flex gap-3">
+                    <span className="min-w-0 flex-1 text-sm text-gray-100">{cat.name}</span>
+                    <span className="text-xs text-gray-500">{cat.reelCount}개</span>
+                    <div className="flex shrink-0">
                       <button
                         onClick={() => startEdit(cat.id, cat.name)}
-                        className="text-gray-400 hover:text-blue-400 text-sm"
+                        aria-label={`${cat.name} 수정`}
+                        className="flex h-10 w-10 items-center justify-center text-gray-400 hover:text-gray-100"
                       >
-                        수정
+                        <Pencil size={16} aria-hidden />
                       </button>
                       <button
                         onClick={() => handleDelete(cat.id, cat.name)}
                         disabled={deletingId === cat.id}
-                        className="text-gray-400 hover:text-red-400 text-sm"
+                        aria-label={`${cat.name} 삭제`}
+                        aria-busy={deletingId === cat.id}
+                        className="flex h-10 w-10 items-center justify-center text-gray-400 hover:text-red-300 disabled:opacity-40"
                       >
-                        {deletingId === cat.id ? "삭제 중..." : "삭제"}
+                        <Trash2 size={16} aria-hidden />
                       </button>
                     </div>
                   </>
@@ -165,7 +168,7 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
         )}
       </div>
 
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      {error && <p className="text-red-300 text-sm">{error}</p>}
     </div>
   );
 }

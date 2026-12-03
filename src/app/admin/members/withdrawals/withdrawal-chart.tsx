@@ -2,7 +2,7 @@
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from "recharts";
 
-const COLORS = ["#a78bfa", "#f87171", "#fbbf24", "#4ade80", "#60a5fa"];
+const COLORS = ["#F2B33D", "#f87171", "#DCE6DC", "#5E8C77", "#B4C4B8"];
 
 export function WithdrawalReasonChart({ data }: { data: { reason: string; count: number }[] }) {
   if (data.length === 0) {
@@ -37,11 +37,11 @@ export function WithdrawalReasonChart({ data }: { data: { reason: string; count:
               ))}
             </Pie>
             <Tooltip
-              contentStyle={{ backgroundColor: "#1f2937", border: "1px solid #374151", borderRadius: 8, fontSize: 12 }}
+              contentStyle={{ backgroundColor: "#284539", border: "1px solid #34574A", borderRadius: 8, fontSize: 12 }}
             />
             <Legend
               wrapperStyle={{ fontSize: 12 }}
-              formatter={(value: string) => <span style={{ color: "#d1d5db" }}>{value}</span>}
+              formatter={(value: string) => <span style={{ color: "#D0DCD2" }}>{value}</span>}
             />
           </PieChart>
         </ResponsiveContainer>

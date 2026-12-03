@@ -58,7 +58,7 @@ export function AdminSidebar({ items }: { items: NavItem[] }) {
       }`}
     >
       <div className={`flex items-center border-b border-gray-800 ${collapsed ? "justify-center p-3" : "justify-between p-5"}`}>
-        {!collapsed && <h1 className="text-lg font-bold text-purple-400">Trovely Admin</h1>}
+        {!collapsed && <h1 className="text-lg font-bold text-brand">Trovely Admin</h1>}
         <button
           onClick={() => setCollapsed(!collapsed)}
           className="text-gray-500 hover:text-gray-300 transition-colors cursor-pointer"
@@ -82,11 +82,11 @@ export function AdminSidebar({ items }: { items: NavItem[] }) {
                     title={item.label}
                     className={`flex items-center justify-center px-2 py-2.5 rounded-lg text-sm transition-colors ${
                       isChildActive
-                        ? "bg-purple-600/20 text-purple-400"
+                        ? "bg-brand/10 text-brand"
                         : "text-gray-400 hover:text-gray-200 hover:bg-gray-800"
                     }`}
                   >
-                    <Icon size={18} className={isChildActive ? "text-purple-400" : "text-gray-500"} />
+                    <Icon size={18} className={isChildActive ? "text-brand" : "text-gray-500"} />
                   </Link>
                 </div>
               );
@@ -98,11 +98,11 @@ export function AdminSidebar({ items }: { items: NavItem[] }) {
                   onClick={() => toggleMenu(item.label)}
                   className={`flex items-center gap-3 w-full px-3 py-2 rounded-lg text-sm transition-colors cursor-pointer ${
                     isChildActive
-                      ? "text-purple-400"
+                      ? "text-brand"
                       : "text-gray-400 hover:text-gray-200 hover:bg-gray-800"
                   }`}
                 >
-                  <Icon size={18} className={isChildActive ? "text-purple-400" : "text-gray-500"} />
+                  <Icon size={18} className={isChildActive ? "text-brand" : "text-gray-500"} />
                   <span className="flex-1 text-left">{item.label}</span>
                   {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                 </button>
@@ -116,7 +116,7 @@ export function AdminSidebar({ items }: { items: NavItem[] }) {
                           href={child.href}
                           className={`block px-3 py-1.5 rounded-lg text-sm transition-colors ${
                             isActive
-                              ? "bg-purple-600/20 text-purple-400"
+                              ? "bg-brand/10 text-brand"
                               : "text-gray-500 hover:text-gray-200 hover:bg-gray-800"
                           }`}
                         >
@@ -145,11 +145,11 @@ export function AdminSidebar({ items }: { items: NavItem[] }) {
                 collapsed ? "justify-center px-2 py-2.5" : "px-3 py-2"
               } ${
                 isActive
-                  ? "bg-purple-600/20 text-purple-400"
+                  ? "bg-brand/10 text-brand"
                   : "text-gray-400 hover:text-gray-200 hover:bg-gray-800"
               }`}
             >
-              <Icon size={18} className={isActive ? "text-purple-400" : "text-gray-500"} />
+              <Icon size={18} className={isActive ? "text-brand" : "text-gray-500"} />
               {!collapsed && item.label}
             </Link>
           );

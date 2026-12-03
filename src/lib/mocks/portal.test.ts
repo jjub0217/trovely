@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getMockReels, getAllMockReels } from "./portal";
+import { getMockReels, getAllMockReels, getMockCategories, getMockCategoriesWithCount } from "./portal";
 
 const all = getAllMockReels();
 
@@ -30,4 +30,14 @@ test("데모 카테고리 여러 개: 데이트와 맛집을 모두 가진 게�
   const dateOnly = getMockReels({ categoryIds: ["cat-date"], take: 100 }).items;
   assert.ok(dateOnly.length > both.length);
   assert.equal(getMockReels({ categoryIds: ["없는-카테고리"], take: 100 }).items.length, 0);
+});
+
+test("getMockCategoriesWithCount: 카테고리마다 그 카테고리를 가진 데모 콘텐츠 개수를 센다", () => {
+  const withCount = getMockCategoriesWithCount();
+  assert.equal(withCount.length, getMockCategories().length);
+  const reels = all;
+  for (const c of withCount) {
+    const expected = reels.filter((r) => r.categories.some(({ category }) => category.id === c.id)).length;
+    assert.equal(c.reelCount, expected, c.name);
+  }
 });

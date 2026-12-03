@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+/*
+ * 새 로고 색(소나무 #1F3A32, 세이지 #DCE6DC, 메리골드 #F2B33D, 이끼 #5E8C77)으로 화면 색을 정한다.
+ * Tailwind의 회색 단계를 소나무에서 세이지까지의 단계로 바꿔서, 기존 gray 클래스가 그대로 새 색이 된다.
+ * 설계: docs/superpowers/specs/2026-12-03-logo-palette-design.md
+ */
+@theme {
+  --color-gray-50: #EEF3EE;
+  --color-gray-100: #DCE6DC;
+  --color-gray-200: #D0DCD2;
+  --color-gray-300: #C3D1C6;
+  --color-gray-400: #B4C4B8;
+  --color-gray-500: #9AAFA2;
+  --color-gray-600: #5E8C77;
+  --color-gray-700: #34574A;
+  --color-gray-800: #284539;
+  --color-gray-900: #1F3A32;
+  --color-gray-950: #172D27;
+
+  /* 포인트 색: 주요 버튼, 선택 표시, 다녀옴 표시 */
+  --color-brand: #F2B33D;
+  /* 포인트 색 위에 올라가는 글자 */
+  --color-brand-ink: #1F3A32;
+}
+
 @layer utilities {
   .scrollbar-hide {
     -ms-overflow-style: none;
