@@ -191,7 +191,7 @@ export function UserDetailModal({
               onClick={() => setShowConfirm(true)}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
                 data.isAdmin
-                  ? "bg-red-600 text-white hover:bg-red-700"
+                  ? "bg-red-700 text-white hover:bg-red-800"
                   : "bg-brand text-brand-ink hover:bg-brand/90"
               }`}
             >
@@ -223,7 +223,7 @@ export function UserDetailModal({
                 onClick={handleToggleAdmin}
                 disabled={toggling}
                 className={`flex-1 py-2.5 rounded-xl text-sm disabled:opacity-50 cursor-pointer ${
-                  data.isAdmin ? "bg-red-600 text-white" : "bg-brand text-brand-ink"
+                  data.isAdmin ? "bg-red-700 text-white" : "bg-brand text-brand-ink"
                 }`}
               >
                 {toggling ? "처리 중..." : "확인"}

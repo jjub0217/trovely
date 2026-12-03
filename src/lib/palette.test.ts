@@ -95,9 +95,14 @@ test("다녀옴 별과 태그 칩은 초록을 쓰지 않는다", () => {
   assert.deepEqual(hits, []);
 });
 
-// 빨간 버튼은 글자색을 정하지 않으면 body의 세이지 글자를 물려받아 대비가 3.7:1로 떨어진다.
-test("빨간 버튼(bg-red-600)은 흰 글자를 쓴다", () => {
-  const hits = findAll(/bg-red-600(?![\d/])/).filter((hit) => {
+// 빨간 버튼은 한 단계 짙은 red-700(흰 글자 대비 약 6.4:1)으로 통일한다. red-600은 소나무 바탕에서 너무 튀고 대비도 4.77:1로 빠듯하다.
+test("꽉 찬 빨간 버튼은 red-600 대신 red-700을 쓴다", () => {
+  assert.deepEqual(findAll(/bg-red-600(?![\d/])/), []);
+});
+
+// 빨간 버튼은 글자색을 정하지 않으면 body의 세이지 글자를 물려받아 대비가 떨어진다.
+test("빨간 버튼(bg-red-700)은 흰 글자를 쓴다", () => {
+  const hits = findAll(/(?<!hover:)bg-red-700(?![\d/])/).filter((hit) => {
     const [file, line] = [hit.slice(0, hit.lastIndexOf(":")), Number(hit.slice(hit.lastIndexOf(":") + 1))];
     return !/text-white/.test(readFileSync(file, "utf8").split("\n")[line - 1]);
   });

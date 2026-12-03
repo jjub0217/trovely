@@ -74,7 +74,7 @@ export function AiSearchSettings({ enabled, admin }: { enabled: boolean; admin: 
                     setConfirmOff(false);
                     run(revokeAiSearchAction, "AI 검색을 껐어요. AI 검색용 데이터를 삭제했어요.");
                   }}
-                  className="h-10 flex-1 rounded-lg bg-red-600 text-white disabled:opacity-60"
+                  className="h-10 flex-1 rounded-lg bg-red-700 text-white disabled:opacity-60"
                 >
                   끄기
                 </button>

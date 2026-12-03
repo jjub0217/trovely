@@ -18,7 +18,7 @@ export function DeleteDialog({
         <p className="text-sm text-gray-400 mb-6">이 콘텐츠를 삭제하시겠습니까?</p>
         <div className="flex gap-3">
           <button onClick={onCancel} className="flex-1 bg-gray-800 py-2.5 rounded-xl text-sm font-semibold">취소</button>
-          <button onClick={onConfirm} className="flex-1 bg-red-600 text-white py-2.5 rounded-xl text-sm font-semibold">삭제</button>
+          <button onClick={onConfirm} className="flex-1 bg-red-700 text-white py-2.5 rounded-xl text-sm font-semibold">삭제</button>
         </div>
       </div>
     </div>
