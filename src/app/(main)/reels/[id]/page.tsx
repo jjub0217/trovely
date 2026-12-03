@@ -121,11 +121,11 @@ export default async function ReelDetailPage({
           href={reel.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mb-6 flex h-12 items-center justify-center gap-2 rounded-xl border border-gray-600 text-sm font-semibold text-gray-100"
+          className="mb-6 flex h-12 items-center justify-center gap-2 rounded-xl bg-brand text-sm font-semibold text-brand-ink"
         >
           {reel.source === "youtube" ? <Youtube size={18} aria-hidden /> : <Instagram size={18} aria-hidden />}
           {reel.source === "youtube" ? "유튜브에서 보기" : "인스타그램에서 보기"}
-          <ExternalLink size={15} className="text-gray-400" aria-hidden />
+          <ExternalLink size={15} aria-hidden />
         </a>
         {reel.categories.length > 0 && (
           <div className="mb-4">
