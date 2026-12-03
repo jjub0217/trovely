@@ -8,6 +8,7 @@ import { createReel, updateReel } from "@/lib/actions";
 import { CategoryOption, ReelWithRelations } from "@/types";
 import { normalizeReelUrl } from "@/lib/reel-url";
 import { ReelThumbnail } from "./reel-thumbnail";
+import { ImageIcon } from "lucide-react";
 
 export function ReelForm({
   categories,
@@ -207,20 +208,28 @@ export function ReelForm({
   return (
     <form onSubmit={handleSubmit} className="p-6 space-y-5">
       <div>
-        <label className="text-xs text-gray-400 font-semibold mb-2 block">
-          콘텐츠 URL
+        <label className="text-xs text-gray-400 mb-2 block">
+          콘텐츠 주소
         </label>
         <input
           type="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="인스타그램 게시물 또는 유튜브 영상 URL"
+          placeholder="인스타그램 게시물 또는 유튜브 영상 주소"
           className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
         />
         <p className="mt-2 text-xs text-gray-500">
           인스타그램 게시물 또는 유튜브 영상/숏츠 링크를 저장할 수 있습니다.
         </p>
       </div>
+
+      {!(thumbnailPreview || previewAttempted || previewLoading) && (
+        // 주소를 넣기 전: 썸네일이 들어올 자리를 미리 보여 준다
+        <div className="flex h-16 items-center justify-center gap-2 rounded-xl border border-dashed border-gray-600 text-xs text-gray-500">
+          <ImageIcon size={16} aria-hidden />
+          주소를 넣으면 썸네일을 가져와요
+        </div>
+      )}
 
       {(thumbnailPreview || previewAttempted || previewLoading) && (
         <div className="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
@@ -287,7 +296,7 @@ export function ReelForm({
       ) : null}
 
       <div>
-        <label className="text-xs text-gray-400 font-semibold mb-2 block">
+        <label className="text-xs text-gray-400 mb-2 block">
           카테고리
         </label>
         <CategorySelect
@@ -298,39 +307,39 @@ export function ReelForm({
       </div>
 
       <div>
-        <label className="text-xs text-gray-400 font-semibold mb-2 block">
+        <label className="text-xs text-gray-400 mb-2 block">
           태그
         </label>
         <TagInput value={tags} onChange={setTags} />
       </div>
 
       <div>
-        <label className="text-xs text-gray-400 font-semibold mb-2 block">
+        <label className="text-xs text-gray-400 mb-2 block">
           메모
         </label>
         <textarea
           value={memo}
           onChange={(e) => setMemo(e.target.value)}
-          placeholder="자유롭게 메모를 입력하세요..."
+          placeholder="자유롭게 메모를 남겨 주세요"
           rows={3}
           className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand resize-none"
         />
       </div>
 
       <div>
-        <label className="text-xs text-gray-400 font-semibold mb-2 block">
+        <label className="text-xs text-gray-400 mb-2 block">
           후기
         </label>
         <textarea
           id="review"
           value={review}
           onChange={(e) => setReview(e.target.value)}
-          placeholder="방문/구매 후기를 입력하세요..."
+          placeholder="다녀온 뒤 후기를 남겨 주세요"
           rows={3}
           className="w-full scroll-mt-24 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand resize-none"
         />
         <p className="mt-2 text-xs text-gray-500">
-          후기를 입력하면 방문 완료 상태로 자동 반영됩니다.
+          후기를 쓰면 다녀옴으로 표시돼요.
         </p>
       </div>
 
@@ -359,7 +368,7 @@ export function ReelForm({
             type="submit"
             disabled={submitting}
             onClick={handleContinueClick}
-            className="bg-gray-800 border border-gray-600 py-3.5 rounded-xl text-sm font-semibold text-gray-100 disabled:opacity-50"
+            className="border border-gray-600 py-3.5 rounded-xl text-sm font-semibold text-gray-100 disabled:opacity-50"
           >
             {continueLabel}
           </button>

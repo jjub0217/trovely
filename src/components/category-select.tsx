@@ -44,9 +44,9 @@ export function CategorySelect({
             key={cat.id}
             type="button"
             onClick={() => toggleCategory(cat.id)}
-            className={`px-3 py-1.5 rounded-full text-xs transition-colors ${
+            className={`px-3 py-1.5 rounded-full text-[13px] transition-colors ${
               value.includes(cat.id)
-                ? "bg-brand text-brand-ink"
+                ? "bg-brand text-brand-ink font-semibold border border-brand"
                 : "bg-gray-800 text-gray-300 border border-gray-600"
             }`}
           >
@@ -56,9 +56,9 @@ export function CategorySelect({
         <button
           type="button"
           onClick={() => setIsCreating(true)}
-          className="px-3 py-1.5 rounded-full text-xs bg-gray-800 text-gray-400 border border-dashed border-gray-600"
+          className="px-3 py-1.5 rounded-full text-[13px] text-gray-400 border border-dashed border-gray-600"
         >
-          + 추가
+          + 새 카테고리
         </button>
       </div>
       {isCreating && (
