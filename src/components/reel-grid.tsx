@@ -192,7 +192,7 @@ export function ReelGrid({
   };
 
   const gridOf = (list: ReelWithRelations[]) => (
-    <div className="grid grid-cols-2 gap-3.5">
+    <div className="grid grid-cols-2 gap-x-3 gap-y-5">
       {list.map((reel) => (
         <ReelCard key={reel.id} reel={reel} />
       ))}
@@ -257,7 +257,7 @@ export function ReelGrid({
   return (
     <>
       <div className={showSimilarButton ? "px-6 pb-3" : "px-6 pb-6"}>
-        <div className="grid grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5">
           {reels.map((reel, index) => (
             <ReelCard key={reel.id} reel={reel} priority={index < 2} />
           ))}

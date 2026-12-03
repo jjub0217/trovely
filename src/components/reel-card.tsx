@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Play, Star, Plus } from "lucide-react";
+import { Instagram, Star, Youtube } from "lucide-react";
 import { ReelWithRelations } from "@/types";
 import { toggleVisited } from "@/lib/actions";
 import { ReelThumbnail } from "./reel-thumbnail";
 import { writeListReturnState } from "@/lib/list-navigation";
-import { DEMO_MODE } from "@/lib/demo";
+import { cardMeta } from "@/lib/card-meta";
 
 export function ReelCard({ reel, priority = false }: { reel: ReelWithRelations; priority?: boolean }) {
   const [visited, setVisited] = useState(reel.visited);
@@ -38,13 +38,16 @@ export function ReelCard({ reel, priority = false }: { reel: ReelWithRelations; 
 
   // prefetch 끔: 화면에 보이는 카드마다 상세 화면을 미리 받으면 스크롤 중 요청이 몰려 썸네일이 늦게 뜬다
   // (2026-11-27 운영 측정: 카드 30개에 미리 받기 125번). 대신 상세 화면을 처음 열 때 조금 늦을 수 있다
+  const meta = cardMeta(
+    reel.categories.map(({ category }) => category.name),
+    reel.tags.map(({ tag }) => tag.name),
+  );
+  const SourceIcon = reel.source === "youtube" ? Youtube : Instagram;
+
   return (
-    <Link href={detailHref} onClick={handleOpen} prefetch={false}>
-      <div
-        data-reel-id={reel.id}
-        className="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-gray-600 transition-colors"
-      >
-        <div className="bg-gray-700 h-30 flex items-center justify-center relative">
+    <Link href={detailHref} onClick={handleOpen} prefetch={false} className="group block">
+      <div data-reel-id={reel.id}>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gray-800">
           <ReelThumbnail
             src={reel.thumbnail}
             reelId={reel.id}
@@ -53,22 +56,6 @@ export function ReelCard({ reel, priority = false }: { reel: ReelWithRelations; 
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "low"}
           />
-          {DEMO_MODE
-            ? reel.thumbnail && (
-                // 데모: mock 썸네일(picsum)엔 영상 표식이 없어서, 모든 카드에 큰 ▶ 오버레이를 그려 실서비스와 비슷하게 보이게 함
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-black/40">
-                    <Play size={20} className="ml-0.5 fill-white text-white" />
-                  </div>
-                </div>
-              )
-            : reel.source === "youtube" && reel.thumbnail && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-black/45 backdrop-blur-sm">
-                    <Play size={13} className="ml-0.5 fill-white text-white" />
-                  </div>
-                </div>
-              )}
           <button
             onClick={handleToggle}
             aria-label={visited ? "방문 완료 해제" : "방문 완료 표시"}
@@ -80,40 +67,23 @@ export function ReelCard({ reel, priority = false }: { reel: ReelWithRelations; 
               fill={visited ? "currentColor" : "none"}
             />
           </button>
-          <span
-            className={`absolute bottom-1.5 right-1.5 z-10 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white ${
-              reel.source === "youtube" ? "bg-[#ea333e]" : "bg-[#ff29fd]"
-            }`}
-          >
-            {reel.source === "youtube" ? "유튜브" : "인스타"}
-          </span>
         </div>
-        <div className="p-2.5">
-          {reel.categories.length > 0 || reel.tags.length > 0 || reel.memo ? (
-            <>
-              <div className="flex gap-1 flex-wrap">
-                {reel.categories.map(({ category }) => (
-                  <span key={category.id} className="bg-brand/10 text-brand px-2 py-0.5 rounded-full text-[10px]">
-                    {category.name}
-                  </span>
-                ))}
-                {reel.tags.map(({ tag }) => (
-                  <span key={tag.id} className="bg-gray-100/10 text-gray-200 px-2 py-0.5 rounded-full text-[10px]">
-                    {tag.name}
-                  </span>
-                ))}
-              </div>
-              {reel.memo && (
-                <p className="text-[11px] text-gray-400 truncate mt-2">{reel.memo}</p>
-              )}
-            </>
-          ) : (
-            <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-gray-600 px-2 py-0.5 text-[10px] text-gray-500">
-              <Plus size={10} strokeWidth={2} aria-hidden />
-              태그 추가
-            </span>
-          )}
+        {/* 첫 줄: 카테고리(없으면 미분류) + 태그, 두 줄까지. 태그 이름은 줄 바꿈에서 나뉘지 않게 한다 */}
+        <div className="mt-2 flex items-start justify-between gap-1.5">
+          <p className="line-clamp-2 min-w-0 break-keep text-xs leading-[17px] text-gray-500">
+            <span className={meta.uncategorized ? "" : "font-medium text-gray-300"}>{meta.categoryText}</span>
+            {meta.tagText && ` ${meta.tagText}`}
+          </p>
+          <SourceIcon
+            size={15}
+            className="mt-px shrink-0 text-gray-500"
+            aria-label={reel.source === "youtube" ? "유튜브" : "인스타그램"}
+            role="img"
+          />
         </div>
+        {reel.memo && (
+          <p className="mt-1 line-clamp-2 text-xs leading-[17px] text-gray-400">{reel.memo}</p>
+        )}
       </div>
     </Link>
   );
