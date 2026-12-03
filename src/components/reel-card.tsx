@@ -76,7 +76,7 @@ export function ReelCard({ reel, priority = false }: { reel: ReelWithRelations; 
           >
             <Star
               size={14}
-              className={visited ? "text-green-400" : "text-white/60"}
+              className={visited ? "text-brand" : "text-white/60"}
               fill={visited ? "currentColor" : "none"}
             />
           </button>
@@ -98,7 +98,7 @@ export function ReelCard({ reel, priority = false }: { reel: ReelWithRelations; 
                   </span>
                 ))}
                 {reel.tags.map(({ tag }) => (
-                  <span key={tag.id} className="bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full text-[10px]">
+                  <span key={tag.id} className="bg-gray-100/10 text-gray-200 px-2 py-0.5 rounded-full text-[10px]">
                     {tag.name}
                   </span>
                 ))}

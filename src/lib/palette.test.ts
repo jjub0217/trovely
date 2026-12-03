@@ -87,3 +87,10 @@ test("옅은 메리골드 배경은 bg-brand/10만 쓴다", () => {
 test("옛 회색, 보라 색 값을 직접 적은 곳이 없다", () => {
   assert.deepEqual(findAll(/#(1f2937|374151|9ca3af|d1d5db|a78bfa|7c3aed)\b/i), []);
 });
+
+// 초록은 "통과·성공" 뜻으로만 남긴다. 다녀옴 별은 메리골드, 태그는 세이지 계열을 쓴다.
+test("다녀옴 별과 태그 칩은 초록을 쓰지 않는다", () => {
+  const files = /reel-card\.tsx|detail-visited-toggle\.tsx|tag-input\.tsx|reels\/\[id\]\/page\.tsx/;
+  const hits = findAll(/green-/).filter((hit) => files.test(hit));
+  assert.deepEqual(hits, []);
+});

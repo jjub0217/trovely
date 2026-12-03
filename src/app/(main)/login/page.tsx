@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 import { GoogleOAuthButton } from "@/components/google-oauth-button";
 import { KakaoOAuthButton } from "@/components/kakao-oauth-button";
@@ -53,7 +54,9 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-col justify-center min-h-screen px-8">
-      <h1 className="text-2xl font-bold text-gray-100 text-center mb-8">Trovely</h1>
+      <h1 className="mb-8 flex justify-center">
+        <Image src="/logo.svg" alt="Trovely" width={160} height={71} priority />
+      </h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <input

@@ -143,7 +143,7 @@ export default async function ReelDetailPage({
             <p className="text-[11px] text-gray-500 uppercase tracking-wider mb-1.5">태그</p>
             <div className="flex gap-1.5 flex-wrap">
               {reel.tags.map(({ tag }: { tag: { id: string; name: string } }) => (
-                <span key={tag.id} className="bg-green-500/20 text-green-400 px-3 py-1 rounded-xl text-sm">{tag.name}</span>
+                <span key={tag.id} className="bg-gray-100/10 text-gray-200 px-3 py-1 rounded-xl text-sm">{tag.name}</span>
               ))}
             </div>
           </div>

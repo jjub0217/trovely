@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -52,9 +53,9 @@ export default function ForgotPasswordPage() {
   if (success) {
     return (
       <div className="flex flex-col justify-center min-h-screen px-8">
-        <h1 className="text-2xl font-bold text-gray-100 text-center mb-4">
-          Trovely
-        </h1>
+        <h1 className="mb-4 flex justify-center">
+        <Image src="/logo.svg" alt="Trovely" width={160} height={71} priority />
+      </h1>
         <p className="text-center text-sm text-gray-300 mb-2">
           비밀번호 재설정 링크를 이메일로 보냈습니다.
         </p>
@@ -73,8 +74,8 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="flex flex-col justify-center min-h-screen px-8">
-      <h1 className="text-2xl font-bold text-gray-100 text-center mb-2">
-        Trovely
+      <h1 className="mb-2 flex justify-center">
+        <Image src="/logo.svg" alt="Trovely" width={160} height={71} priority />
       </h1>
       <p className="text-center text-sm text-gray-400 mb-8">
         가입한 이메일을 입력하면 비밀번호 재설정 링크를 보내드립니다.
