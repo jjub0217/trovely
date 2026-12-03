@@ -101,7 +101,7 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
             type="button"
             onClick={() => setOpen(true)}
             aria-label={ASK_AI_BUTTON}
-            className="pointer-events-auto absolute bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-purple-600 text-white shadow-lg shadow-black/40"
+            className="pointer-events-auto absolute bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-brand-ink shadow-lg shadow-black/40"
           >
             <Bot size={24} aria-hidden />
           </button>
@@ -134,7 +134,7 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
             <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-4">
               {answer.status === "idle" ? (
                 <div className="flex flex-col items-center justify-center gap-4 pt-10 pb-0 text-center">
-                  <Bot size={36} className="text-purple-300" aria-hidden />
+                  <Bot size={36} className="text-brand" aria-hidden />
                   <p className="text-base text-gray-100">{ASK_EMPTY_TITLE}</p>
                   <button type="button" onClick={() => setInput(ASK_EXAMPLE_QUESTION)} className="text-sm text-gray-400 hover:text-gray-300">
                     {ASK_EXAMPLE_QUESTION}
@@ -153,7 +153,7 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
                           disabled={loading}
                           onClick={() => removeChip(chips, c)}
                           aria-label={`${c.label} 조건 빼기`}
-                          className="flex items-center gap-1.5 rounded-full bg-purple-500/25 px-3.5 py-1.5 text-sm text-purple-100 disabled:opacity-60"
+                          className="flex items-center gap-1.5 rounded-full bg-brand/10 px-3.5 py-1.5 text-sm text-gray-100 disabled:opacity-60"
                         >
                           {c.label} <span aria-hidden>×</span>
                         </button>
@@ -166,7 +166,7 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
                   {loading && (
                     <div className="space-y-4" role="status">
                       <p className="flex items-center gap-2.5 text-sm text-gray-200">
-                        <Loader2 size={20} className="animate-spin text-purple-300" aria-hidden /> {ASK_LOADING}
+                        <Loader2 size={20} className="animate-spin text-brand" aria-hidden /> {ASK_LOADING}
                       </p>
                       <div className="space-y-3" aria-hidden>
                         {["w-[95%]", "w-[85%]", "w-[90%]", "w-[55%]"].map((w) => (
@@ -179,7 +179,7 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
                   {answer.status === "error" && (
                     <div className="space-y-2 text-sm text-gray-300">
                       <p>{answer.message}</p>
-                      <button type="button" onClick={() => ask(answer.question, answer.chips)} className="text-purple-300 underline">
+                      <button type="button" onClick={() => ask(answer.question, answer.chips)} className="text-brand underline">
                         다시 물어보기
                       </button>
                     </div>
@@ -217,13 +217,13 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
                 enterKeyHint="send"
                 placeholder={ASK_INPUT_PLACEHOLDER}
                 aria-label={ASK_INPUT_PLACEHOLDER}
-                className="min-w-0 flex-1 rounded-2xl border border-gray-600 bg-gray-700/40 px-4 py-4 text-sm text-gray-100 placeholder-gray-500 focus:border-purple-500 focus:outline-none"
+                className="min-w-0 flex-1 rounded-2xl border border-gray-600 bg-gray-700/40 px-4 py-4 text-sm text-gray-100 placeholder-gray-500 focus:border-brand focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="보내기"
-                className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-purple-600 text-white transition-opacity disabled:bg-gray-700 disabled:text-gray-400"
+                className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-brand text-brand-ink transition-opacity disabled:bg-gray-700 disabled:text-gray-400"
               >
                 <ArrowUp size={20} aria-hidden />
               </button>

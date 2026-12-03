@@ -35,7 +35,7 @@ export function DashboardCharts({
             onClick={() => setActiveTab(tab.key)}
             className={`px-4 py-2 text-sm transition-colors cursor-pointer ${
               activeTab === tab.key
-                ? "text-purple-400 border-b-2 border-purple-400"
+                ? "text-brand border-b-2 border-brand"
                 : "text-gray-500 hover:text-gray-300"
             }`}
           >

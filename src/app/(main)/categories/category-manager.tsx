@@ -85,12 +85,12 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
             onKeyDown={(e) => e.key === "Enter" && handleCreate()}
             enterKeyHint="done"
             placeholder="카테고리명 입력..."
-            className="flex-1 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+            className="flex-1 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
           />
           <button
             onClick={handleCreate}
             disabled={creating}
-            className="bg-purple-600 px-4 py-3 rounded-xl text-sm font-semibold shrink-0"
+            className="bg-brand text-brand-ink px-4 py-3 rounded-xl text-sm font-semibold shrink-0"
           >
             {creating ? "추가 중..." : "추가"}
           </button>
@@ -122,13 +122,13 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
                       }}
                       onKeyDown={(e) => e.key === "Enter" && handleUpdate()}
                       enterKeyHint="done"
-                      className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-purple-500"
+                      className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-brand"
                       autoFocus
                     />
                     <button
                       onClick={handleUpdate}
                       disabled={saving}
-                      className="text-purple-400 text-sm font-semibold"
+                      className="text-brand text-sm font-semibold"
                     >
                       {saving ? "저장 중..." : "저장"}
                     </button>
@@ -152,7 +152,7 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
                       <button
                         onClick={() => handleDelete(cat.id, cat.name)}
                         disabled={deletingId === cat.id}
-                        className="text-gray-400 hover:text-red-400 text-sm"
+                        className="text-gray-400 hover:text-red-300 text-sm"
                       >
                         {deletingId === cat.id ? "삭제 중..." : "삭제"}
                       </button>
@@ -165,7 +165,7 @@ export function CategoryManager({ categories }: { categories: CategoryOption[] }
         )}
       </div>
 
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      {error && <p className="text-red-300 text-sm">{error}</p>}
     </div>
   );
 }

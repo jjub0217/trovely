@@ -49,7 +49,7 @@ export function CategoryFilter({ categories }: { categories: CategoryOption[] })
             onClick={() => handleClick(chip.id)}
             aria-pressed={active}
             className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-colors ${
-              active ? "bg-purple-600 text-white" : "bg-gray-800 text-gray-300 border border-gray-600"
+              active ? "bg-brand text-brand-ink" : "bg-gray-800 text-gray-300 border border-gray-600"
             }`}
           >
             {chip.name}

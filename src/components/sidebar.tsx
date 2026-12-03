@@ -164,14 +164,14 @@ export function Sidebar({
           <div className="px-5 py-4 border-t border-gray-800 flex flex-col gap-1">
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2.5 text-gray-400 hover:text-red-400 w-full py-2"
+              className="flex items-center gap-2.5 text-gray-400 hover:text-red-300 w-full py-2"
             >
               <LogOut size={16} />
               <span className="text-sm">로그아웃</span>
             </button>
             <button
               onClick={() => setShowDeleteModal(true)}
-              className="flex items-center gap-2.5 text-gray-500 hover:text-red-400 w-full py-2"
+              className="flex items-center gap-2.5 text-gray-500 hover:text-red-300 w-full py-2"
             >
               <UserX size={16} />
               <span className="text-sm">회원탈퇴</span>
@@ -199,7 +199,7 @@ export function Sidebar({
                   key={opt.value}
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm cursor-pointer transition-colors ${
                     withdrawalReason === opt.value
-                      ? "bg-red-600/20 text-red-400 border border-red-600/40"
+                      ? "bg-red-600/20 text-red-300 border border-red-600/40"
                       : "bg-gray-700 text-gray-300 border border-transparent"
                   }`}
                 >
@@ -215,7 +215,7 @@ export function Sidebar({
                 </label>
               ))}
             </div>
-            {deleteError && <p className="text-xs text-red-400 mb-3">{deleteError}</p>}
+            {deleteError && <p className="text-xs text-red-300 mb-3">{deleteError}</p>}
             <div className="flex gap-3">
               <button
                 onClick={() => {

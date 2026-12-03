@@ -215,7 +215,7 @@ export function ReelForm({
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="인스타그램 게시물 또는 유튜브 영상 URL"
-          className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+          className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
         />
         <p className="mt-2 text-xs text-gray-500">
           인스타그램 게시물 또는 유튜브 영상/숏츠 링크를 저장할 수 있습니다.
@@ -227,7 +227,7 @@ export function ReelForm({
           <div className="relative aspect-square w-full max-h-80">
             {previewLoading ? (
               <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gray-700/90 px-4 text-center">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-gray-500 border-t-purple-400" />
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-gray-500 border-t-brand" />
                 <div className="space-y-1">
                   <p className="text-sm font-medium text-gray-200">
                     썸네일을 불러오는 중입니다
@@ -278,7 +278,7 @@ export function ReelForm({
             <button
               type="button"
               onClick={handleRemoveManualThumbnail}
-              className="shrink-0 text-xs text-red-400"
+              className="shrink-0 text-xs text-red-300"
             >
               제거
             </button>
@@ -313,7 +313,7 @@ export function ReelForm({
           onChange={(e) => setMemo(e.target.value)}
           placeholder="자유롭게 메모를 입력하세요..."
           rows={3}
-          className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500 resize-none"
+          className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand resize-none"
         />
       </div>
 
@@ -327,21 +327,21 @@ export function ReelForm({
           onChange={(e) => setReview(e.target.value)}
           placeholder="방문/구매 후기를 입력하세요..."
           rows={3}
-          className="w-full scroll-mt-24 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500 resize-none"
+          className="w-full scroll-mt-24 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand resize-none"
         />
         <p className="mt-2 text-xs text-gray-500">
           후기를 입력하면 방문 완료 상태로 자동 반영됩니다.
         </p>
       </div>
 
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      {error && <p className="text-red-300 text-sm">{error}</p>}
 
       {isEdit ? (
         <button
           type="submit"
           disabled={submitting}
           onClick={handleDefaultClick}
-          className="w-full bg-purple-600 py-3.5 rounded-xl text-sm font-semibold disabled:opacity-50"
+          className="w-full bg-brand text-brand-ink py-3.5 rounded-xl text-sm font-semibold disabled:opacity-50"
         >
           {submitLabel}
         </button>
@@ -351,7 +351,7 @@ export function ReelForm({
             type="submit"
             disabled={submitting}
             onClick={handleDefaultClick}
-            className="bg-purple-600 py-3.5 rounded-xl text-sm font-semibold disabled:opacity-50"
+            className="bg-brand text-brand-ink py-3.5 rounded-xl text-sm font-semibold disabled:opacity-50"
           >
             {submitLabel}
           </button>

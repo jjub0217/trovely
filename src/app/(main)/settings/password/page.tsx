@@ -68,7 +68,7 @@ export default function ChangePasswordPage() {
   if (success) {
     return (
       <div className="flex flex-col justify-center min-h-screen px-8">
-        <h1 className="text-2xl font-bold text-purple-100 text-center mb-4">
+        <h1 className="text-2xl font-bold text-gray-100 text-center mb-4">
           비밀번호 변경 완료
         </h1>
         <p className="text-center text-sm text-gray-400 mb-8">
@@ -76,7 +76,7 @@ export default function ChangePasswordPage() {
         </p>
         <button
           onClick={() => router.push("/")}
-          className="bg-purple-600 py-3 rounded-xl text-sm font-semibold"
+          className="bg-brand text-brand-ink py-3 rounded-xl text-sm font-semibold"
         >
           홈으로 돌아가기
         </button>
@@ -86,7 +86,7 @@ export default function ChangePasswordPage() {
 
   return (
     <div className="flex flex-col justify-center min-h-screen px-8">
-      <h1 className="text-2xl font-bold text-purple-100 text-center mb-8">
+      <h1 className="text-2xl font-bold text-gray-100 text-center mb-8">
         비밀번호 변경
       </h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -98,7 +98,7 @@ export default function ChangePasswordPage() {
             onBlur={() => setTouched((t) => ({ ...t, password: true }))}
             placeholder="새 비밀번호 (8자 이상, 영문+숫자+특수문자)"
             required
-            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
           />
           {password && (
             <div className="flex gap-2 mt-2 px-1">
@@ -113,7 +113,7 @@ export default function ChangePasswordPage() {
             </div>
           )}
           {passwordErrors.length > 0 && (
-            <p className="text-red-400 text-xs mt-1 px-1">
+            <p className="text-red-300 text-xs mt-1 px-1">
               {passwordErrors.map((r) => r.label).join(", ")}이 필요합니다.
             </p>
           )}
@@ -127,18 +127,18 @@ export default function ChangePasswordPage() {
             onBlur={() => setTouched((t) => ({ ...t, confirm: true }))}
             placeholder="새 비밀번호 확인"
             required
-            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
           />
           {confirmError && (
-            <p className="text-red-400 text-xs mt-1.5 px-1">{confirmError}</p>
+            <p className="text-red-300 text-xs mt-1.5 px-1">{confirmError}</p>
           )}
         </div>
 
-        {error && <p className="text-red-400 text-sm">{error}</p>}
+        {error && <p className="text-red-300 text-sm">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="bg-purple-600 py-3 rounded-xl text-sm font-semibold disabled:opacity-50"
+          className="bg-brand text-brand-ink py-3 rounded-xl text-sm font-semibold disabled:opacity-50"
         >
           {loading ? "변경 중..." : "비밀번호 변경"}
         </button>

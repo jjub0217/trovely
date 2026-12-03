@@ -81,7 +81,7 @@ export function UserDetailModal({
               {loading ? "로딩 중..." : data?.email || "사용자 상세"}
             </h3>
             {data?.isAdmin && (
-              <span className="px-2 py-0.5 bg-purple-600/20 text-purple-400 rounded-full text-xs">관리자</span>
+              <span className="px-2 py-0.5 bg-brand/10 text-brand rounded-full text-xs">관리자</span>
             )}
           </div>
           <button
@@ -144,7 +144,7 @@ export function UserDetailModal({
                               href={reel.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-purple-400 hover:text-purple-300 flex items-center gap-1 text-xs break-all"
+                              className="text-brand hover:text-brand/80 flex items-center gap-1 text-xs break-all"
                             >
                               {reel.url}
                               <ExternalLink size={12} className="shrink-0" />
@@ -156,7 +156,7 @@ export function UserDetailModal({
                               {reel.categories.map((rc) => (
                                 <span
                                   key={rc.category.name}
-                                  className="px-1.5 py-0.5 bg-purple-600/20 text-purple-400 rounded text-xs"
+                                  className="px-1.5 py-0.5 bg-brand/10 text-brand rounded text-xs"
                                 >
                                   {rc.category.name}
                                 </span>
@@ -192,7 +192,7 @@ export function UserDetailModal({
               className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
                 data.isAdmin
                   ? "bg-red-600 text-white hover:bg-red-700"
-                  : "bg-purple-600 text-white hover:bg-purple-700"
+                  : "bg-brand text-brand-ink hover:bg-brand/90"
               }`}
             >
               {data.isAdmin ? <ShieldOff size={16} /> : <Shield size={16} />}
@@ -223,7 +223,7 @@ export function UserDetailModal({
                 onClick={handleToggleAdmin}
                 disabled={toggling}
                 className={`flex-1 py-2.5 rounded-xl text-sm disabled:opacity-50 cursor-pointer ${
-                  data.isAdmin ? "bg-red-600" : "bg-purple-600"
+                  data.isAdmin ? "bg-red-600" : "bg-brand text-brand-ink"
                 }`}
               >
                 {toggling ? "처리 중..." : "확인"}

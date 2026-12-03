@@ -27,7 +27,7 @@ export function Header({
           <Image src="/logo.svg" alt="" width={91} height={40} priority />
         </Link>
         <div className="flex items-center gap-3">
-          <Link href="/reels/new" className="bg-purple-600 px-4 py-2 rounded-lg text-sm">
+          <Link href="/reels/new" className="bg-brand text-brand-ink px-4 py-2 rounded-lg text-sm">
             + 추가
           </Link>
           <button onClick={() => setSidebarOpen(true)} className="text-gray-400 hover:text-gray-200">

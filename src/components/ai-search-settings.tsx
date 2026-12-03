@@ -54,7 +54,7 @@ export function AiSearchSettings({ enabled, admin }: { enabled: boolean; admin: 
               aria-label="AI 검색 사용"
               disabled={busy}
               onClick={() => (enabled ? setConfirmOff(true) : setConsentOpen(true))}
-              className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${enabled ? "bg-purple-600" : "bg-gray-600"} disabled:opacity-60`}
+              className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${enabled ? "bg-brand text-brand-ink" : "bg-gray-600"} disabled:opacity-60`}
             >
               <span className={`absolute left-0 top-1 h-5 w-5 rounded-full bg-white transition-transform ${enabled ? "translate-x-6" : "translate-x-1"}`} />
             </button>
@@ -86,7 +86,7 @@ export function AiSearchSettings({ enabled, admin }: { enabled: boolean; admin: 
 
       {message && <p className="mt-4 text-sm text-gray-300">{message}</p>}
 
-      <Link href="/privacy" className="mt-6 inline-block text-sm text-purple-300 underline underline-offset-2">
+      <Link href="/privacy" className="mt-6 inline-block text-sm text-brand underline underline-offset-2">
         개인정보 처리방침 보기
       </Link>
 

@@ -117,7 +117,7 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="태그명으로 검색..."
-          className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+          className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
         />
       </div>
 
@@ -134,11 +134,11 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
             onKeyDown={(e) => e.key === "Enter" && handleCreate()}
             enterKeyHint="done"
             placeholder="태그명 입력..."
-            className="flex-1 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+            className="flex-1 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
           />
           <button
             onClick={handleCreate}
-            className="bg-purple-600 px-4 py-3 rounded-xl text-sm font-semibold shrink-0"
+            className="bg-brand text-brand-ink px-4 py-3 rounded-xl text-sm font-semibold shrink-0"
           >
             추가
           </button>
@@ -146,7 +146,7 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
         <p className="text-xs text-gray-500">
           태그는 소문자 기준으로 저장되며, 공백은 자동으로 정리됩니다.
         </p>
-        {createError && <p className="text-red-400 text-sm">{createError}</p>}
+        {createError && <p className="text-red-300 text-sm">{createError}</p>}
       </div>
 
       <div className="space-y-2">
@@ -168,10 +168,10 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
                 className="bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 flex items-center justify-between gap-3"
                 data-highlighted={highlightedId === tag.id}
                 style={{
-                  borderColor: highlightedId === tag.id ? "rgb(168 85 247 / 0.8)" : undefined,
+                  borderColor: highlightedId === tag.id ? "rgb(242 179 61 / 0.8)" : undefined,
                   boxShadow:
                     highlightedId === tag.id
-                      ? "0 0 0 1px rgb(168 85 247 / 0.25)"
+                      ? "0 0 0 1px rgb(242 179 61 / 0.25)"
                       : undefined,
                 }}
               >
@@ -183,12 +183,12 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
                       onChange={(e) => setEditName(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleUpdate()}
                       enterKeyHint="done"
-                      className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-purple-500"
+                      className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-brand"
                       autoFocus
                     />
                     <button
                       onClick={handleUpdate}
-                      className="text-purple-400 text-sm font-semibold"
+                      className="text-brand text-sm font-semibold"
                     >
                       저장
                     </button>
@@ -216,7 +216,7 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
                       </button>
                       <button
                         onClick={() => handleDelete(tag.id, tag.name)}
-                        className="text-gray-400 hover:text-red-400 text-sm"
+                        className="text-gray-400 hover:text-red-300 text-sm"
                       >
                         삭제
                       </button>
@@ -229,7 +229,7 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
         )}
       </div>
 
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      {error && <p className="text-red-300 text-sm">{error}</p>}
     </div>
   );
 }

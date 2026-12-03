@@ -218,7 +218,7 @@ export function ReelGrid({
             type="button"
             onClick={() => loadSimilar()}
             disabled={similar.status === "loading"}
-            className="flex h-12 w-full items-center justify-center gap-1 rounded-xl border border-gray-700 text-sm text-purple-200 disabled:opacity-60"
+            className="flex h-12 w-full items-center justify-center gap-1 rounded-xl border border-gray-700 text-sm text-brand disabled:opacity-60"
           >
             {similar.status === "loading" ? SIMILAR_LOADING : SIMILAR_MORE_BUTTON}
           </button>

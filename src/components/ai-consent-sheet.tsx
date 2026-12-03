@@ -61,7 +61,7 @@ export function AiConsentSheet({ open, onClose, onEnabled }: { open: boolean; on
             AI 검색 설정에서 언제든 사용을 중단할 수 있어요. 중단하면 Trovely에 저장된 AI 검색용 데이터는 바로 삭제돼요. 이미 Google에 전달된
             내용은 위 보관 기간에 따라 처리돼요.
           </p>
-          <Link href="/privacy" className="inline-block text-purple-300 underline underline-offset-2">
+          <Link href="/privacy" className="inline-block text-brand underline underline-offset-2">
             개인정보 처리방침 보기
           </Link>
           <label className="flex items-start gap-2.5 rounded-xl bg-gray-700/40 p-3 text-gray-100">
@@ -69,11 +69,11 @@ export function AiConsentSheet({ open, onClose, onEnabled }: { open: boolean; on
               type="checkbox"
               checked={checked}
               onChange={(e) => setChecked(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-purple-500"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
             />
             <span>만 18세 이상이며, AI 검색을 위한 정보 처리 안내를 확인하고 동의합니다.</span>
           </label>
-          {error && <p className="text-red-400">{error}</p>}
+          {error && <p className="text-red-300">{error}</p>}
         </div>
         <div className="flex gap-2 px-6 pb-6">
           <button type="button" onClick={onClose} className="h-12 flex-1 rounded-xl border border-gray-600 text-sm text-gray-300">
@@ -83,7 +83,7 @@ export function AiConsentSheet({ open, onClose, onEnabled }: { open: boolean; on
             type="button"
             onClick={submit}
             disabled={!checked || pending}
-            className="h-12 flex-1 rounded-xl bg-purple-600 text-sm text-white disabled:bg-gray-700 disabled:text-gray-400"
+            className="h-12 flex-1 rounded-xl bg-brand text-brand-ink text-sm disabled:bg-gray-700 disabled:text-gray-400"
           >
             동의하고 사용하기
           </button>

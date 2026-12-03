@@ -28,7 +28,7 @@ export function ArchiveTabs({ activeTab }: { activeTab: string }) {
           onClick={() => handleTabChange(tab.id)}
           className={`shrink-0 px-4 py-2 rounded-full text-sm transition-colors ${
             activeTab === tab.id
-              ? "bg-purple-600 text-white"
+              ? "bg-brand text-brand-ink"
               : "bg-gray-800 text-gray-300 border border-gray-700"
           }`}
         >

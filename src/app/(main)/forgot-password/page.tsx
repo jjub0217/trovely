@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
   if (success) {
     return (
       <div className="flex flex-col justify-center min-h-screen px-8">
-        <h1 className="text-2xl font-bold text-purple-100 text-center mb-4">
+        <h1 className="text-2xl font-bold text-gray-100 text-center mb-4">
           Trovely
         </h1>
         <p className="text-center text-sm text-gray-300 mb-2">
@@ -63,7 +63,7 @@ export default function ForgotPasswordPage() {
         </p>
         <Link
           href="/login"
-          className="text-center text-sm text-purple-400 hover:underline"
+          className="text-center text-sm text-brand hover:underline"
         >
           로그인으로 돌아가기
         </Link>
@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="flex flex-col justify-center min-h-screen px-8">
-      <h1 className="text-2xl font-bold text-purple-100 text-center mb-2">
+      <h1 className="text-2xl font-bold text-gray-100 text-center mb-2">
         Trovely
       </h1>
       <p className="text-center text-sm text-gray-400 mb-8">
@@ -88,23 +88,23 @@ export default function ForgotPasswordPage() {
             onBlur={() => setEmailTouched(true)}
             placeholder="이메일"
             required
-            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
           />
           {emailError && (
-            <p className="text-red-400 text-xs mt-1.5 px-1">{emailError}</p>
+            <p className="text-red-300 text-xs mt-1.5 px-1">{emailError}</p>
           )}
         </div>
-        {error && <p className="text-red-400 text-sm">{error}</p>}
+        {error && <p className="text-red-300 text-sm">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="bg-purple-600 py-3 rounded-xl text-sm font-semibold disabled:opacity-50"
+          className="bg-brand text-brand-ink py-3 rounded-xl text-sm font-semibold disabled:opacity-50"
         >
           {loading ? "전송 중..." : "재설정 링크 보내기"}
         </button>
       </form>
       <p className="text-center text-sm text-gray-400 mt-6">
-        <Link href="/login" className="text-purple-400 hover:underline">
+        <Link href="/login" className="text-brand hover:underline">
           로그인으로 돌아가기
         </Link>
       </p>

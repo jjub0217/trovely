@@ -133,7 +133,7 @@ export default async function ReelDetailPage({
             <p className="text-[11px] text-gray-500 uppercase tracking-wider mb-1.5">카테고리</p>
             <div className="flex gap-1.5 flex-wrap">
               {reel.categories.map(({ category }: { category: { id: string; name: string } }) => (
-                <span key={category.id} className="bg-purple-500/20 text-purple-400 px-3 py-1 rounded-xl text-sm">{category.name}</span>
+                <span key={category.id} className="bg-brand/10 text-brand px-3 py-1 rounded-xl text-sm">{category.name}</span>
               ))}
             </div>
           </div>
@@ -166,7 +166,7 @@ export default async function ReelDetailPage({
                   ? `/reels/${reel.id}/edit?back=${encodeURIComponent(back)}#review`
                   : `/reels/${reel.id}/edit#review`
               }
-              className="mt-3 inline-block text-sm text-purple-400"
+              className="mt-3 inline-block text-sm text-brand"
             >
               후기 작성하러 가기
             </Link>
@@ -178,7 +178,7 @@ export default async function ReelDetailPage({
             <div className="bg-gray-800 rounded-xl px-4 py-3.5 text-sm text-gray-300 leading-relaxed">{reel.review}</div>
           </div>
         )}
-        <p className="text-xs text-gray-600 text-right">
+        <p className="text-xs text-gray-500 text-right">
           저장일: {reel.createdAt.toLocaleDateString("ko-KR")}
         </p>
       </div>

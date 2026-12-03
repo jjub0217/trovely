@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 // 화면 색은 globals.css의 @theme에서 정한다. 여기서는 그 값을 읽어 글자 대비가 접근성 기준(4.5:1)을 넘는지 확인한다.
@@ -49,3 +49,36 @@ for (const [fg, bg, min] of pairs) {
     assert.ok(ratio >= min, `${fg}/${bg} 대비 ${ratio.toFixed(2)}:1`);
   });
 }
+
+// 화면 코드 전체를 읽어 옛 보라색과 대비가 부족한 색이 남지 않았는지 확인한다.
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) return e.name === "mocks" ? [] : sourceFiles(p);
+    return /\.(tsx|ts)$/.test(e.name) && !e.name.endsWith(".test.ts") ? [p] : [];
+  });
+}
+const sources = sourceFiles(join(process.cwd(), "src")).map((p) => ({ p, text: readFileSync(p, "utf8") }));
+
+function findAll(re: RegExp): string[] {
+  return sources.flatMap(({ p, text }) =>
+    text.split("\n").flatMap((line, i) => (re.test(line) ? [`${p}:${i + 1}`] : [])),
+  );
+}
+
+test("옛 보라색 클래스가 남아 있지 않다", () => {
+  assert.deepEqual(findAll(/purple|violet/), []);
+});
+
+test("대비가 부족한 text-red-400 오류 글자가 남아 있지 않다", () => {
+  assert.deepEqual(findAll(/text-red-400/), []);
+});
+
+test("메리골드(bg-brand) 위에 흰 글자를 쓰지 않는다", () => {
+  assert.deepEqual(findAll(/bg-brand(?![-/])[^"`]*text-white|text-white[^"`]*bg-brand(?![-/])/), []);
+});
+
+// 옅은 메리골드 배경(bg-brand/10) 위의 메리골드 글자는 카드 면(gray-800) 위에서도 4.5:1을 넘는다. /15 이상은 4.5:1 아래로 떨어진다.
+test("옅은 메리골드 배경은 bg-brand/10만 쓴다", () => {
+  assert.deepEqual(findAll(/(?<!hover:)bg-brand\/(?!10\b)\d+/), []);
+});

@@ -26,11 +26,11 @@ export function ReelDetailActions({
       <div className="flex gap-3">
         <Link
           href={backHref ? `/reels/${reelId}/edit?back=${encodeURIComponent(backHref)}` : `/reels/${reelId}/edit`}
-          className="text-purple-400 text-sm"
+          className="text-brand text-sm"
         >
           수정
         </Link>
-        <button onClick={() => setShowDelete(true)} className="text-red-400 text-sm">삭제</button>
+        <button onClick={() => setShowDelete(true)} className="text-red-300 text-sm">삭제</button>
       </div>
       <DeleteDialog open={showDelete} onConfirm={handleDelete} onCancel={() => setShowDelete(false)} />
     </>

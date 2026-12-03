@@ -93,7 +93,7 @@ export function ReelCard({ reel, priority = false }: { reel: ReelWithRelations; 
             <>
               <div className="flex gap-1 flex-wrap">
                 {reel.categories.map(({ category }) => (
-                  <span key={category.id} className="bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded-full text-[10px]">
+                  <span key={category.id} className="bg-brand/10 text-brand px-2 py-0.5 rounded-full text-[10px]">
                     {category.name}
                   </span>
                 ))}
