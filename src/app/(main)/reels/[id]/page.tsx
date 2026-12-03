@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Play } from "lucide-react";
+import { ChevronRight, ExternalLink, Instagram, Play, Youtube } from "lucide-react";
 import { getReel } from "@/lib/actions";
 import { ReelDetailActions } from "./detail-actions";
 import { DetailVisitedToggle } from "./detail-visited-toggle";
@@ -85,12 +85,11 @@ export default async function ReelDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="flex justify-between items-center px-6 py-4 border-b border-gray-800">
+      <div className="flex items-center px-6 py-4 border-b border-gray-800">
         <BackToListButton backHref={back} />
-        <ReelDetailActions reelId={reel.id} backHref={back} />
       </div>
       <div className="p-6">
-        <div className="bg-gray-800 border border-gray-700 rounded-xl h-[48vh] min-h-80 max-h-[34rem] relative mb-5 overflow-hidden">
+        <div className="bg-gray-800 rounded-xl h-[48vh] min-h-80 max-h-[34rem] relative mb-5 overflow-hidden">
           <a
             href={reel.url}
             target="_blank"
@@ -122,64 +121,68 @@ export default async function ReelDetailPage({
           href={reel.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`block py-3 rounded-xl text-center text-sm font-semibold text-white mb-6 ${
-            reel.source === "youtube" ? "bg-[#ea333e]" : "bg-[#ff29fd]"
-          }`}
+          className="mb-6 flex h-12 items-center justify-center gap-2 rounded-xl border border-gray-600 text-sm font-semibold text-gray-100"
         >
-          {reel.source === "youtube" ? "YouTube에서 보기 ↗" : "인스타그램에서 보기 ↗"}
+          {reel.source === "youtube" ? <Youtube size={18} aria-hidden /> : <Instagram size={18} aria-hidden />}
+          {reel.source === "youtube" ? "유튜브에서 보기" : "인스타그램에서 보기"}
+          <ExternalLink size={15} className="text-gray-400" aria-hidden />
         </a>
         {reel.categories.length > 0 && (
           <div className="mb-4">
-            <p className="text-[11px] text-gray-500 uppercase tracking-wider mb-1.5">카테고리</p>
+            <p className="text-xs text-gray-400 mb-1.5">카테고리</p>
             <div className="flex gap-1.5 flex-wrap">
               {reel.categories.map(({ category }: { category: { id: string; name: string } }) => (
-                <span key={category.id} className="bg-brand/10 text-brand px-3 py-1 rounded-xl text-sm">{category.name}</span>
+                <span key={category.id} className="bg-gray-800 text-gray-100 px-3 py-1 rounded-full text-sm">{category.name}</span>
               ))}
             </div>
           </div>
         )}
         {reel.tags.length > 0 && (
           <div className="mb-4">
-            <p className="text-[11px] text-gray-500 uppercase tracking-wider mb-1.5">태그</p>
+            <p className="text-xs text-gray-400 mb-1.5">태그</p>
             <div className="flex gap-1.5 flex-wrap">
               {reel.tags.map(({ tag }: { tag: { id: string; name: string } }) => (
-                <span key={tag.id} className="bg-gray-100/10 text-gray-200 px-3 py-1 rounded-xl text-sm">{tag.name}</span>
+                <span key={tag.id} className="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">#{tag.name}</span>
               ))}
             </div>
           </div>
         )}
         {reel.memo && (
           <div className="mb-4">
-            <p className="text-[11px] text-gray-500 uppercase tracking-wider mb-1.5">메모</p>
-            <div className="bg-gray-800 rounded-xl px-4 py-3.5 text-sm text-gray-300 leading-relaxed">{reel.memo}</div>
+            <p className="text-xs text-gray-400 mb-1.5">메모</p>
+            <div className="bg-gray-800 rounded-xl px-4 py-3.5 text-sm text-gray-200 leading-relaxed">{reel.memo}</div>
           </div>
         )}
         {!reel.review && (
-          <div className="mb-4 rounded-2xl border border-dashed border-gray-700 bg-gray-800/60 px-4 py-4">
-            <p className="text-sm font-medium text-gray-200">아직 후기가 없습니다</p>
-            <p className="mt-1 text-xs text-gray-400">
-              실제로 방문하거나 구매했다면 후기를 남겨두면 나중에 다시 찾기 쉬워집니다.
-            </p>
-            <Link
-              href={
-                back
-                  ? `/reels/${reel.id}/edit?back=${encodeURIComponent(back)}#review`
-                  : `/reels/${reel.id}/edit#review`
-              }
-              className="mt-3 inline-block text-sm text-brand"
-            >
-              후기 작성하러 가기
-            </Link>
-          </div>
+          // 상자 전체가 링크. 화면 읽기 프로그램에는 상자 안 문장 대신 짧은 이름만 읽히게 한다
+          <Link
+            href={
+              back
+                ? `/reels/${reel.id}/edit?back=${encodeURIComponent(back)}#review`
+                : `/reels/${reel.id}/edit#review`
+            }
+            aria-label="후기 작성하러 가기"
+            className="mb-4 flex items-center gap-3 rounded-2xl border border-dashed border-gray-600 bg-gray-800/60 px-4 py-4"
+          >
+            <span className="flex-1">
+              <span className="block text-sm font-medium text-gray-200">아직 후기가 없습니다</span>
+              <span className="mt-1 block text-xs text-gray-400">
+                실제로 방문하거나 구매했다면 후기를 남겨두면 나중에 다시 찾기 쉬워집니다.
+              </span>
+              <span className="mt-3 block text-sm text-brand">후기 작성하러 가기</span>
+            </span>
+            <ChevronRight size={18} className="shrink-0 text-gray-400" aria-hidden />
+          </Link>
         )}
         {reel.review && (
           <div className="mb-4">
-            <p className="text-[11px] text-gray-500 uppercase tracking-wider mb-1.5">후기</p>
-            <div className="bg-gray-800 rounded-xl px-4 py-3.5 text-sm text-gray-300 leading-relaxed">{reel.review}</div>
+            <p className="text-xs text-gray-400 mb-1.5">후기</p>
+            <div className="bg-gray-800 rounded-xl px-4 py-3.5 text-sm text-gray-200 leading-relaxed">{reel.review}</div>
           </div>
         )}
-        <p className="text-xs text-gray-500 text-right">
-          저장일: {reel.createdAt.toLocaleDateString("ko-KR")}
+        <ReelDetailActions reelId={reel.id} backHref={back} />
+        <p className="mt-3 text-center text-xs text-gray-500">
+          {reel.createdAt.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" })} 저장
         </p>
       </div>
     </div>

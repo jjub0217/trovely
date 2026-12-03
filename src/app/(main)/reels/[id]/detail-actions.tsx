@@ -23,14 +23,20 @@ export function ReelDetailActions({
 
   return (
     <>
-      <div className="flex gap-3">
+      {/* 내용 맨 끝에 같은 너비로 나란히. 삭제는 흐린 버튼, 빨강은 확인 창의 마지막 삭제 버튼에만 쓴다 */}
+      <div className="mt-6 grid grid-cols-2 gap-2">
         <Link
           href={backHref ? `/reels/${reelId}/edit?back=${encodeURIComponent(backHref)}` : `/reels/${reelId}/edit`}
-          className="text-brand text-sm"
+          className="flex h-12 items-center justify-center rounded-xl border border-gray-600 text-sm font-semibold text-gray-100"
         >
-          수정
+          수정하기
         </Link>
-        <button onClick={() => setShowDelete(true)} className="text-red-300 text-sm">삭제</button>
+        <button
+          onClick={() => setShowDelete(true)}
+          className="h-12 rounded-xl bg-gray-800 text-sm font-semibold text-gray-400"
+        >
+          삭제
+        </button>
       </div>
       <DeleteDialog open={showDelete} onConfirm={handleDelete} onCancel={() => setShowDelete(false)} />
     </>
