@@ -217,7 +217,7 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
                 enterKeyHint="send"
                 placeholder={ASK_INPUT_PLACEHOLDER}
                 aria-label={ASK_INPUT_PLACEHOLDER}
-                className="min-w-0 flex-1 rounded-2xl border border-gray-600 bg-gray-800 px-4 py-4 text-sm text-gray-100 placeholder-gray-500 focus:border-brand focus:outline-none"
+                className="min-w-0 flex-1 rounded-2xl border border-gray-600 bg-field px-4 py-4 text-sm text-gray-100 placeholder-gray-400 focus:border-brand focus:outline-none"
               />
               <button
                 type="submit"

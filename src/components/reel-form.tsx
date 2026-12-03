@@ -216,7 +216,7 @@ export function ReelForm({
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="인스타그램 게시물 또는 유튜브 영상 주소"
-          className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
+          className="w-full bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand"
         />
         <p className="mt-2 text-xs text-gray-500">
           인스타그램 게시물 또는 유튜브 영상/숏츠 링크를 저장할 수 있습니다.
@@ -225,15 +225,16 @@ export function ReelForm({
 
       {!(thumbnailPreview || previewAttempted || previewLoading) && (
         // 주소를 넣기 전: 썸네일이 들어올 자리를 미리 보여 준다
-        <div className="flex h-16 items-center justify-center gap-2 rounded-xl border border-dashed border-gray-600 text-xs text-gray-500">
-          <ImageIcon size={16} aria-hidden />
+        <div className="flex h-16 items-center justify-center gap-2 rounded-xl border border-dashed border-gray-600 text-sm text-gray-500">
+          <ImageIcon size={18} aria-hidden />
           주소를 넣으면 썸네일을 가져와요
         </div>
       )}
 
       {(thumbnailPreview || previewAttempted || previewLoading) && (
-        <div className="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
-          <div className="relative aspect-square w-full max-h-80">
+        <div className="bg-gray-800 rounded-xl overflow-hidden">
+          {/* 상세 화면 썸네일과 같은 크기 */}
+          <div className="relative h-[48vh] min-h-80 max-h-[34rem] w-full">
             {previewLoading ? (
               <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gray-700/90 px-4 text-center">
                 <div className="h-8 w-8 animate-spin rounded-full border-2 border-gray-500 border-t-brand" />
@@ -322,7 +323,7 @@ export function ReelForm({
           onChange={(e) => setMemo(e.target.value)}
           placeholder="자유롭게 메모를 남겨 주세요"
           rows={3}
-          className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand resize-none"
+          className="block w-full bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand resize-none"
         />
       </div>
 
@@ -336,7 +337,7 @@ export function ReelForm({
           onChange={(e) => setReview(e.target.value)}
           placeholder="다녀온 뒤 후기를 남겨 주세요"
           rows={3}
-          className="w-full scroll-mt-24 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand resize-none"
+          className="block w-full scroll-mt-24 bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand resize-none"
         />
         <p className="mt-2 text-xs text-gray-500">
           후기를 쓰면 다녀옴으로 표시돼요.

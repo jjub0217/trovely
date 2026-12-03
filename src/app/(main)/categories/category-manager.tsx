@@ -86,7 +86,7 @@ export function CategoryManager({ categories }: { categories: (CategoryOption & 
             onKeyDown={(e) => e.key === "Enter" && handleCreate()}
             enterKeyHint="done"
             placeholder="카테고리 이름"
-            className="flex-1 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
+            className="flex-1 bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand"
           />
           <button
             onClick={handleCreate}
@@ -121,7 +121,7 @@ export function CategoryManager({ categories }: { categories: (CategoryOption & 
                       }}
                       onKeyDown={(e) => e.key === "Enter" && handleUpdate()}
                       enterKeyHint="done"
-                      className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-brand"
+                      className="flex-1 bg-field border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-brand"
                       autoFocus
                     />
                     <button

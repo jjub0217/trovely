@@ -53,7 +53,7 @@ export function SearchBar() {
           onChange={(e) => handleChange(e.target.value)}
           enterKeyHint="search"
           placeholder={SEARCH_PLACEHOLDER}
-          className="w-full bg-gray-800 border border-gray-600 rounded-xl pl-10 pr-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
+          className="w-full bg-field border border-gray-600 rounded-xl pl-10 pr-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand"
         />
       </form>
     </div>

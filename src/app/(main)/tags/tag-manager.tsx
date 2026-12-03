@@ -118,7 +118,7 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="태그 이름으로 검색"
-          className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
+          className="w-full bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand"
         />
       </div>
 
@@ -135,7 +135,7 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
             onKeyDown={(e) => e.key === "Enter" && handleCreate()}
             enterKeyHint="done"
             placeholder="태그 이름"
-            className="flex-1 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
+            className="flex-1 bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand"
           />
           <button
             onClick={handleCreate}
@@ -175,7 +175,7 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
                       onChange={(e) => setEditName(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleUpdate()}
                       enterKeyHint="done"
-                      className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-brand"
+                      className="flex-1 bg-field border border-gray-600 rounded-lg px-3 py-1.5 text-sm text-gray-100 focus:outline-none focus:border-brand"
                       autoFocus
                     />
                     <button
