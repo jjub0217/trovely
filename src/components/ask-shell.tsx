@@ -119,10 +119,10 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
             role="dialog"
             aria-modal="true"
             aria-label={ASK_AI_BUTTON}
-            className={`absolute inset-x-0 bottom-0 mx-auto flex max-h-[85vh] max-w-[420px] flex-col rounded-t-3xl bg-gray-800 transition-transform duration-300 ease-out motion-reduce:transition-none ${visible ? "translate-y-0" : "translate-y-full"}`}
+            className={`absolute inset-x-0 bottom-0 mx-auto flex max-h-[85vh] max-w-[420px] flex-col rounded-t-3xl border-t border-gray-800 bg-gray-950 transition-transform duration-300 ease-out motion-reduce:transition-none ${visible ? "translate-y-0" : "translate-y-full"}`}
           >
             <div className="flex justify-center pt-3" aria-hidden>
-              <span className="h-1 w-10 rounded-full bg-gray-600" />
+              <span className="h-1 w-10 rounded-full bg-gray-700" />
             </div>
             <div className="flex items-center justify-between px-6 pt-4 pb-2">
               <h2 className="text-lg font-semibold text-gray-100">{ASK_AI_BUTTON}</h2>
@@ -136,7 +136,7 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
                 <div className="flex flex-col items-center justify-center gap-4 pt-10 pb-0 text-center">
                   <Bot size={36} className="text-brand" aria-hidden />
                   <p className="text-base text-gray-100">{ASK_EMPTY_TITLE}</p>
-                  <button type="button" onClick={() => setInput(ASK_EXAMPLE_QUESTION)} className="text-sm text-gray-400 hover:text-gray-300">
+                  <button type="button" onClick={() => setInput(ASK_EXAMPLE_QUESTION)} className="rounded-full bg-gray-800 px-3.5 py-1.5 text-sm text-gray-200 hover:bg-gray-700">
                     {ASK_EXAMPLE_QUESTION}
                   </button>
                 </div>
@@ -161,7 +161,7 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
                     </div>
                   )}
 
-                  {(chips?.length ?? 0) > 0 && <hr className="border-gray-700" />}
+                  {(chips?.length ?? 0) > 0 && <hr className="border-gray-800" />}
 
                   {loading && (
                     <div className="space-y-4" role="status">
@@ -196,8 +196,8 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
                       </div>
                       {answer.result.sources.length > 0 && (
                         <>
-                          <hr className="border-gray-700" />
-                          <div className="grid grid-cols-2 gap-3.5" role="group" aria-label={ASK_SOURCES_LABEL}>
+                          <hr className="border-gray-800" />
+                          <div className="grid grid-cols-2 gap-x-3 gap-y-5" role="group" aria-label={ASK_SOURCES_LABEL}>
                             {answer.result.sources.map((reel) => (
                               <ReelCard key={reel.id} reel={reel} />
                             ))}
@@ -217,7 +217,7 @@ export function AskShell({ enabled, children }: { enabled: boolean; children: Re
                 enterKeyHint="send"
                 placeholder={ASK_INPUT_PLACEHOLDER}
                 aria-label={ASK_INPUT_PLACEHOLDER}
-                className="min-w-0 flex-1 rounded-2xl border border-gray-600 bg-gray-700/40 px-4 py-4 text-sm text-gray-100 placeholder-gray-500 focus:border-brand focus:outline-none"
+                className="min-w-0 flex-1 rounded-2xl border border-gray-600 bg-gray-800 px-4 py-4 text-sm text-gray-100 placeholder-gray-500 focus:border-brand focus:outline-none"
               />
               <button
                 type="submit"
