@@ -98,7 +98,7 @@ export default function ChangePasswordPage() {
             onBlur={() => setTouched((t) => ({ ...t, password: true }))}
             placeholder="새 비밀번호 (8자 이상, 영문+숫자+특수문자)"
             required
-            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
+            className="w-full bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand"
           />
           {password && (
             <div className="flex gap-2 mt-2 px-1">
@@ -127,7 +127,7 @@ export default function ChangePasswordPage() {
             onBlur={() => setTouched((t) => ({ ...t, confirm: true }))}
             placeholder="새 비밀번호 확인"
             required
-            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
+            className="w-full bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand"
           />
           {confirmError && (
             <p className="text-red-300 text-xs mt-1.5 px-1">{confirmError}</p>

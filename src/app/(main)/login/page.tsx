@@ -66,7 +66,7 @@ export default function LoginPage() {
             onBlur={() => setEmailTouched(true)}
             placeholder="이메일"
             required
-            className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
+            className="w-full bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand"
           />
           {emailError && <p className="text-red-300 text-xs mt-1.5 px-1">{emailError}</p>}
         </div>
@@ -76,7 +76,7 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="비밀번호"
           required
-          className="bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
+          className="bg-field border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-brand"
         />
         {error && <p className="text-red-300 text-sm">{error}</p>}
         <button

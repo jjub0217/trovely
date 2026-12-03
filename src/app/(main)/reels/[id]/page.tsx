@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ChevronRight, ExternalLink, Instagram, Play, Youtube } from "lucide-react";
+import { ExternalLink, Instagram, Play, Youtube } from "lucide-react";
 import { getReel } from "@/lib/actions";
 import { ReelDetailActions } from "./detail-actions";
 import { DetailVisitedToggle } from "./detail-visited-toggle";
@@ -89,7 +89,7 @@ export default async function ReelDetailPage({
         <BackToListButton backHref={back} />
       </div>
       <div className="p-6">
-        <div className="bg-gray-800 rounded-xl h-[48vh] min-h-80 max-h-[34rem] relative mb-5 overflow-hidden">
+        <div className="bg-gray-800 rounded-xl h-[48vh] min-h-80 max-h-[34rem] relative mb-2 overflow-hidden">
           <a
             href={reel.url}
             target="_blank"
@@ -117,6 +117,10 @@ export default async function ReelDetailPage({
           </a>
           <DetailVisitedToggle reelId={reel.id} initialVisited={reel.visited} />
         </div>
+        {/* 저장한 날짜: 사진 설명처럼 썸네일 바로 아래 왼쪽에 작게 */}
+        <p className="mb-4 text-xs text-gray-500">
+          {reel.createdAt.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" })} 저장
+        </p>
         <a
           href={reel.url}
           target="_blank"
@@ -162,16 +166,15 @@ export default async function ReelDetailPage({
                 : `/reels/${reel.id}/edit#review`
             }
             aria-label="후기 작성하러 가기"
-            className="mb-4 flex items-center gap-3 rounded-2xl border border-dashed border-gray-600 bg-gray-800/60 px-4 py-4"
+            className="mb-4 block rounded-2xl border border-dashed border-gray-600 bg-gray-800/60 px-4 py-4"
           >
-            <span className="flex-1">
+            <span className="block">
               <span className="block text-sm font-medium text-gray-200">아직 후기가 없습니다</span>
               <span className="mt-1 block text-xs text-gray-400">
                 실제로 방문하거나 구매했다면 후기를 남겨두면 나중에 다시 찾기 쉬워집니다.
               </span>
               <span className="mt-3 block text-sm text-brand">후기 작성하러 가기</span>
             </span>
-            <ChevronRight size={18} className="shrink-0 text-gray-400" aria-hidden />
           </Link>
         )}
         {reel.review && (
@@ -181,9 +184,6 @@ export default async function ReelDetailPage({
           </div>
         )}
         <ReelDetailActions reelId={reel.id} backHref={back} />
-        <p className="mt-3 text-center text-xs text-gray-500">
-          {reel.createdAt.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" })} 저장
-        </p>
       </div>
     </div>
   );

@@ -108,3 +108,19 @@ test("빨간 버튼(bg-red-700)은 흰 글자를 쓴다", () => {
   });
   assert.deepEqual(hits, []);
 });
+
+// 입력칸은 바탕과 구분되도록 한 단계 밝은 field 색(#314A40)으로 통일한다. 그 위 안내 글자는 gray-400(5.3:1)을 써야 4.5:1을 넘는다.
+test("입력칸 바탕은 field 색이고 안내 글자는 gray-400이다", () => {
+  assert.equal(token("field").toUpperCase(), "#314A40");
+  assert.ok(contrast(token("gray-400"), token("field")) >= 4.5);
+  const userFiles = sources.filter(({ p }) => !p.includes("/admin/"));
+  const bad = userFiles.flatMap(({ p, text }) =>
+    // 요소 하나를 다음 "/>"까지 읽는다(속성 안의 화살표 함수 "=>" 때문에 ">"로 끊으면 안 된다)
+    [...text.matchAll(/<(input|textarea)\b[\s\S]*?\/>/g)]
+      .map(([el]) => el)
+      .filter((el) => !/type="(radio|file|checkbox)"/.test(el))
+      .filter((el) => /bg-gray-[78]00(?![\d/])|placeholder-gray-500/.test(el))
+      .map(() => p),
+  );
+  assert.deepEqual(bad, []);
+});

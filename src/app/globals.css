@@ -22,6 +22,16 @@
   --color-brand: #F2B33D;
   /* 포인트 색 위에 올라가는 글자 */
   --color-brand-ink: #1F3A32;
+  /* 입력칸 바탕: 앱 바탕(gray-900)과 구분되도록 카드 면보다 한 단계 밝게 */
+  --color-field: #314A40;
+}
+
+/* Tailwind v4는 버튼의 기본 커서를 화살표로 둔다. 누를 수 있는 버튼에는 손가락 커서를 보여 준다 */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
 }
 
 @layer utilities {
