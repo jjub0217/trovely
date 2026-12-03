@@ -82,3 +82,8 @@ test("메리골드(bg-brand) 위에 흰 글자를 쓰지 않는다", () => {
 test("옅은 메리골드 배경은 bg-brand/10만 쓴다", () => {
   assert.deepEqual(findAll(/(?<!hover:)bg-brand\/(?!10\b)\d+/), []);
 });
+
+// Tailwind 클래스가 아니라 직접 적은 색(차트 등)은 회색 단계를 바꿔도 따라 바뀌지 않으므로 따로 확인한다.
+test("옛 회색, 보라 색 값을 직접 적은 곳이 없다", () => {
+  assert.deepEqual(findAll(/#(1f2937|374151|9ca3af|d1d5db|a78bfa|7c3aed)\b/i), []);
+});
