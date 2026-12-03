@@ -230,7 +230,7 @@ export function Sidebar({
               <button
                 onClick={handleDeleteAccount}
                 disabled={deleting || !withdrawalReason}
-                className="flex-1 bg-red-600 py-2.5 rounded-xl text-sm disabled:opacity-50 cursor-pointer"
+                className="flex-1 bg-red-600 text-white py-2.5 rounded-xl text-sm disabled:opacity-50 cursor-pointer"
               >
                 {deleting ? "탈퇴 중..." : "탈퇴"}
               </button>

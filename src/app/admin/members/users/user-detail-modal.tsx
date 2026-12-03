@@ -223,7 +223,7 @@ export function UserDetailModal({
                 onClick={handleToggleAdmin}
                 disabled={toggling}
                 className={`flex-1 py-2.5 rounded-xl text-sm disabled:opacity-50 cursor-pointer ${
-                  data.isAdmin ? "bg-red-600" : "bg-brand text-brand-ink"
+                  data.isAdmin ? "bg-red-600 text-white" : "bg-brand text-brand-ink"
                 }`}
               >
                 {toggling ? "처리 중..." : "확인"}
