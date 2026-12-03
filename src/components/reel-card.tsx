@@ -45,7 +45,7 @@ export function ReelCard({ reel, priority = false }: { reel: ReelWithRelations; 
   const SourceIcon = reel.source === "youtube" ? Youtube : Instagram;
 
   return (
-    <Link href={detailHref} onClick={handleOpen} prefetch={false} className="group block">
+    <Link href={detailHref} onClick={handleOpen} prefetch={false} className="block">
       <div data-reel-id={reel.id}>
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gray-800">
           <ReelThumbnail

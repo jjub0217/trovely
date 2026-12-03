@@ -164,7 +164,7 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
                 ref={(node) => {
                   itemRefs.current[tag.id] = node;
                 }}
-                className="flex min-h-12 items-center justify-between gap-2 border-b border-gray-800 py-1 rounded-lg transition-colors data-[highlighted=true]:bg-brand/10"
+                className="-mx-2 flex min-h-12 items-center justify-between gap-2 border-b border-l-2 border-b-gray-800 border-l-transparent px-2 py-1 transition-colors data-[highlighted=true]:border-l-brand data-[highlighted=true]:bg-brand/10"
                 data-highlighted={highlightedId === tag.id}
               >
                 {editingId === tag.id ? (

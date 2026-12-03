@@ -20,13 +20,12 @@ export function ArchiveTabs({ activeTab }: { activeTab: string }) {
   }
 
   return (
-    <div className="grid grid-cols-2 rounded-xl bg-gray-800 p-1" role="tablist">
+    <div className="grid grid-cols-2 rounded-xl bg-gray-800 p-1">
       {TAB_OPTIONS.map((tab) => (
         <button
           key={tab.id}
           type="button"
-          role="tab"
-          aria-selected={activeTab === tab.id}
+          aria-pressed={activeTab === tab.id}
           onClick={() => handleTabChange(tab.id)}
           className={`rounded-lg py-2 text-sm transition-colors ${
             activeTab === tab.id ? "bg-gray-100 font-semibold text-gray-900" : "text-gray-400"
