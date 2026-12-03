@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Pencil, Trash2 } from "lucide-react";
 import { TagOption } from "@/types";
 import { createTag, updateTag, deleteTag } from "@/lib/actions";
 import { normalizeTagName } from "@/lib/tag-name";
@@ -111,18 +112,18 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
   return (
     <div className="p-6 space-y-6">
       <div className="space-y-2">
-        <label className="text-xs text-gray-400 font-semibold">태그 검색</label>
+        <label className="text-xs text-gray-400">태그 검색</label>
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="태그명으로 검색..."
+          placeholder="태그 이름으로 검색"
           className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
         />
       </div>
 
       <div className="space-y-2">
-        <label className="text-xs text-gray-400 font-semibold">새 태그 추가</label>
+        <label className="text-xs text-gray-400">새 태그</label>
         <div className="flex gap-2">
           <input
             type="text"
@@ -133,7 +134,7 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
             }}
             onKeyDown={(e) => e.key === "Enter" && handleCreate()}
             enterKeyHint="done"
-            placeholder="태그명 입력..."
+            placeholder="태그 이름"
             className="flex-1 bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
           />
           <button
@@ -150,30 +151,21 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
       </div>
 
       <div className="space-y-2">
-        <label className="text-xs text-gray-400 font-semibold">
-          태그 목록 ({filteredTags.length}개)
-        </label>
+        <p className="text-xs text-gray-400">태그 {filteredTags.length}개</p>
         {items.length === 0 ? (
           <p className="text-gray-500 text-sm py-4 text-center">등록된 태그가 없습니다</p>
         ) : filteredTags.length === 0 ? (
           <p className="text-gray-500 text-sm py-4 text-center">검색 결과가 없습니다</p>
         ) : (
-          <div className="space-y-2">
+          <div>
             {filteredTags.map((tag) => (
               <div
                 key={tag.id}
                 ref={(node) => {
                   itemRefs.current[tag.id] = node;
                 }}
-                className="bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 flex items-center justify-between gap-3"
+                className="flex min-h-12 items-center justify-between gap-2 border-b border-gray-800 py-1 rounded-lg transition-colors data-[highlighted=true]:bg-brand/10"
                 data-highlighted={highlightedId === tag.id}
-                style={{
-                  borderColor: highlightedId === tag.id ? "rgb(242 179 61 / 0.8)" : undefined,
-                  boxShadow:
-                    highlightedId === tag.id
-                      ? "0 0 0 1px rgb(242 179 61 / 0.25)"
-                      : undefined,
-                }}
               >
                 {editingId === tag.id ? (
                   <div className="flex gap-2 flex-1 items-center">
@@ -204,21 +196,22 @@ export function TagManager({ tags }: { tags: TagOption[] }) {
                   </div>
                 ) : (
                   <>
-                    <div className="min-w-0">
-                      <p className="text-sm text-gray-100 break-all">#{tag.name}</p>
-                    </div>
-                    <div className="flex gap-3 shrink-0">
+                    <p className="min-w-0 flex-1 break-all text-sm text-gray-100">#{tag.name}</p>
+                    <span className="text-xs text-gray-500">{tag.reelCount ?? 0}개</span>
+                    <div className="flex shrink-0">
                       <button
                         onClick={() => startEdit(tag.id, tag.name)}
-                        className="text-gray-400 hover:text-blue-400 text-sm"
+                        aria-label={`${tag.name} 태그 수정`}
+                        className="flex h-10 w-10 items-center justify-center text-gray-400 hover:text-gray-100"
                       >
-                        수정
+                        <Pencil size={16} aria-hidden />
                       </button>
                       <button
                         onClick={() => handleDelete(tag.id, tag.name)}
-                        className="text-gray-400 hover:text-red-300 text-sm"
+                        aria-label={`${tag.name} 태그 삭제`}
+                        className="flex h-10 w-10 items-center justify-center text-gray-400 hover:text-red-300"
                       >
-                        삭제
+                        <Trash2 size={16} aria-hidden />
                       </button>
                     </div>
                   </>

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { getCategories } from "@/lib/actions";
+import { getCategoriesWithCount } from "@/lib/actions";
 import { CategoryManager } from "./category-manager";
 
 export const dynamic = "force-dynamic";
 
 export default async function CategoriesPage() {
-  const categories = await getCategories();
+  const categories = await getCategoriesWithCount();
 
   return (
     <div>
