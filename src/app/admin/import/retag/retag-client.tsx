@@ -68,7 +68,7 @@ function RetagRow({ reel }: { reel: RetagReel }) {
         </label>
         <span
           role="status"
-          className={`w-40 shrink-0 text-right ${state === "failed" ? "text-red-400" : state === "saved" ? "text-green-400" : "text-gray-400"}`}
+          className={`w-40 shrink-0 text-right ${state === "failed" ? "text-red-300" : state === "saved" ? "text-green-400" : "text-gray-400"}`}
         >
           {STATUS_TEXT[state]}
         </span>

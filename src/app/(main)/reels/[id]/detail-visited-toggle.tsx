@@ -27,7 +27,7 @@ export function DetailVisitedToggle({
       aria-label={visited ? "방문 완료 해제" : "방문 완료 표시"}
       aria-pressed={visited}
     >
-      <Star size={20} className={visited ? "text-green-400" : "text-white/80"} fill={visited ? "currentColor" : "none"} />
+      <Star size={20} className={visited ? "text-brand" : "text-white/80"} fill={visited ? "currentColor" : "none"} />
     </button>
   );
 }

@@ -42,7 +42,7 @@ export function SourceTabs() {
           {tab.label}
           {activeSource === tab.id && (
             <span
-              className={`absolute bottom-[-1px] h-0.5 bg-purple-500 right-4 ${
+              className={`absolute bottom-[-1px] h-0.5 bg-brand text-brand-ink right-4 ${
                 index === 0 ? "left-0" : "left-4"
               }`}
             />

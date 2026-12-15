@@ -27,14 +27,14 @@ export function AiSearchNotice() {
     }
   };
   return (
-    <div className="mx-6 mt-3 flex items-start gap-2 rounded-xl bg-purple-500/15 px-4 py-3 text-sm text-purple-100">
+    <div className="mx-6 mt-3 flex items-start gap-2 rounded-xl bg-brand/10 px-4 py-3 text-sm text-gray-100">
       <p className="flex-1">
         AI 검색이 곧 열려요. 개인정보 처리방침이 바뀌어요.{" "}
         <Link href="/privacy" className="underline underline-offset-2">
           자세히 보기
         </Link>
       </p>
-      <button type="button" onClick={close} aria-label="공지 닫기" className="text-purple-200">
+      <button type="button" onClick={close} aria-label="공지 닫기" className="text-brand">
         <X size={18} />
       </button>
     </div>

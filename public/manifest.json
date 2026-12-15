@@ -4,8 +4,8 @@
   "description": "인스타그램 게시물과 유튜브 영상 스마트 저장 & 검색",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#030712",
-  "theme_color": "#7c3aed",
+  "background_color": "#1F3A32",
+  "theme_color": "#1F3A32",
   "icons": [
     {
       "src": "/icon-192.png",

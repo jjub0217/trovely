@@ -17,24 +17,24 @@ export function SignupTrendChart({ data }: { data: { date: string; count: number
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#34574A" />
             <XAxis
               dataKey="date"
-              tick={{ fill: "#9ca3af", fontSize: 11 }}
+              tick={{ fill: "#9AAFA2", fontSize: 11 }}
               tickFormatter={(v) => v.slice(5)}
             />
-            <YAxis tick={{ fill: "#9ca3af", fontSize: 11 }} allowDecimals={false} />
+            <YAxis tick={{ fill: "#9AAFA2", fontSize: 11 }} allowDecimals={false} />
             <Tooltip
-              contentStyle={{ backgroundColor: "#1f2937", border: "1px solid #374151", borderRadius: 8, fontSize: 12 }}
-              labelStyle={{ color: "#9ca3af" }}
+              contentStyle={{ backgroundColor: "#284539", border: "1px solid #34574A", borderRadius: 8, fontSize: 12 }}
+              labelStyle={{ color: "#9AAFA2" }}
               labelFormatter={(v) => v}
             />
             <Area
               type="monotone"
               dataKey="count"
               name="가입자"
-              stroke="#a78bfa"
-              fill="#a78bfa"
+              stroke="#F2B33D"
+              fill="#F2B33D"
               fillOpacity={0.2}
               animationDuration={500}
             />
@@ -52,16 +52,16 @@ export function WithdrawalTrendChart({ data }: { data: { date: string; count: nu
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#34574A" />
             <XAxis
               dataKey="date"
-              tick={{ fill: "#9ca3af", fontSize: 11 }}
+              tick={{ fill: "#9AAFA2", fontSize: 11 }}
               tickFormatter={(v) => v.slice(5)}
             />
-            <YAxis tick={{ fill: "#9ca3af", fontSize: 11 }} allowDecimals={false} />
+            <YAxis tick={{ fill: "#9AAFA2", fontSize: 11 }} allowDecimals={false} />
             <Tooltip
-              contentStyle={{ backgroundColor: "#1f2937", border: "1px solid #374151", borderRadius: 8, fontSize: 12 }}
-              labelStyle={{ color: "#9ca3af" }}
+              contentStyle={{ backgroundColor: "#284539", border: "1px solid #34574A", borderRadius: 8, fontSize: 12 }}
+              labelStyle={{ color: "#9AAFA2" }}
               labelFormatter={(v) => v}
             />
             <Area
@@ -87,24 +87,24 @@ export function ReelTrendChart({ data }: { data: { date: string; count: number }
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#34574A" />
             <XAxis
               dataKey="date"
-              tick={{ fill: "#9ca3af", fontSize: 11 }}
+              tick={{ fill: "#9AAFA2", fontSize: 11 }}
               tickFormatter={(v) => v.slice(5)}
             />
-            <YAxis tick={{ fill: "#9ca3af", fontSize: 11 }} allowDecimals={false} />
+            <YAxis tick={{ fill: "#9AAFA2", fontSize: 11 }} allowDecimals={false} />
             <Tooltip
-              contentStyle={{ backgroundColor: "#1f2937", border: "1px solid #374151", borderRadius: 8, fontSize: 12 }}
-              labelStyle={{ color: "#9ca3af" }}
+              contentStyle={{ backgroundColor: "#284539", border: "1px solid #34574A", borderRadius: 8, fontSize: 12 }}
+              labelStyle={{ color: "#9AAFA2" }}
               labelFormatter={(v) => v}
             />
             <Area
               type="monotone"
               dataKey="count"
               name="콘텐츠"
-              stroke="#4ade80"
-              fill="#4ade80"
+              stroke="#DCE6DC"
+              fill="#DCE6DC"
               fillOpacity={0.2}
               animationDuration={500}
             />

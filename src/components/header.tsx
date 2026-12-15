@@ -22,14 +22,12 @@ export function Header({
   return (
     <>
       <div className="flex justify-between items-center px-6 py-4 border-b border-gray-800">
-        <Link href="/" aria-label="Trovely" className="flex items-center gap-2">
-          <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8" />
-          <span className="text-lg font-bold tracking-tight text-purple-100">
-            Trovely
-          </span>
+        <Link href="/" aria-label="Trovely" className="flex items-center">
+          {/* 바탕 사각형과 바깥 여백을 뺀 텍스트 로고(logo.svg에서 글자 부분만 잘라 낸 파일). 예전 로고 자리 폭(91px)을 글자가 꽉 채운다 */}
+          <Image src="/logo-wordmark.svg" alt="" width={91} height={31} priority />
         </Link>
         <div className="flex items-center gap-3">
-          <Link href="/reels/new" className="bg-purple-600 px-4 py-2 rounded-lg text-sm">
+          <Link href="/reels/new" className="bg-brand text-brand-ink px-4 py-2 rounded-lg text-sm">
             + 추가
           </Link>
           <button onClick={() => setSidebarOpen(true)} className="text-gray-400 hover:text-gray-200">

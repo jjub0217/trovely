@@ -382,6 +382,12 @@ export function getMockCategories() {
   return CATEGORIES;
 }
 
+export function getMockCategoriesWithCount() {
+  const counts: Record<string, number> = {};
+  for (const r of REELS) for (const c of r.categories) counts[c.category.id] = (counts[c.category.id] ?? 0) + 1;
+  return CATEGORIES.map((c) => ({ id: c.id, name: c.name, reelCount: counts[c.id] ?? 0 }));
+}
+
 export function getMockTags() {
   const counts: Record<string, number> = {};
   for (const r of REELS) for (const t of r.tags) counts[t.tag.id] = (counts[t.tag.id] ?? 0) + 1;

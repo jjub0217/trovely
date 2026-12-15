@@ -13,7 +13,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   if (!reel) {
     return new ImageResponse(
       (
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: "#111827", color: "#9ca3af", fontSize: 32 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: "#1F3A32", color: "#9AAFA2", fontSize: 32 }}>
           콘텐츠를 찾을 수 없습니다
         </div>
       ),
@@ -31,7 +31,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           display: "flex",
           width: "100%",
           height: "100%",
-          background: "linear-gradient(135deg, #1e1b4b 0%, #111827 50%, #1e1b4b 100%)",
+          background: "#1F3A32",
           padding: 60,
         }}
       >
@@ -40,7 +40,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           {reel.thumbnail ? (
             <img src={reel.thumbnail} alt="" width={340} height={510} style={{ objectFit: "cover" }} />
           ) : (
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: "#374151", fontSize: 64 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: "#34574A", fontSize: 64 }}>
               🎬
             </div>
           )}
@@ -52,7 +52,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           {categories.length > 0 && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 20 }}>
               {categories.map((name: string) => (
-                <div key={name} style={{ background: "rgba(168,85,247,0.3)", color: "#c084fc", padding: "8px 20px", borderRadius: 30, fontSize: 24 }}>
+                <div key={name} style={{ background: "rgba(242,179,61,0.12)", color: "#F2B33D", padding: "8px 20px", borderRadius: 30, fontSize: 24 }}>
                   {name}
                 </div>
               ))}
@@ -63,7 +63,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           {tags.length > 0 && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 24 }}>
               {tags.map((name: string) => (
-                <div key={name} style={{ background: "rgba(34,197,94,0.2)", color: "#4ade80", padding: "6px 16px", borderRadius: 30, fontSize: 20 }}>
+                <div key={name} style={{ background: "rgba(220,230,220,0.1)", color: "#DCE6DC", padding: "6px 16px", borderRadius: 30, fontSize: 20 }}>
                   #{name}
                 </div>
               ))}
@@ -72,7 +72,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 
           {/* Memo */}
           {reel.memo && (
-            <div style={{ color: "#d1d5db", fontSize: 22, lineHeight: 1.6, marginBottom: 24 }}>
+            <div style={{ color: "#D0DCD2", fontSize: 22, lineHeight: 1.6, marginBottom: 24 }}>
               {reel.memo.length > 100 ? reel.memo.slice(0, 100) + "..." : reel.memo}
             </div>
           )}
@@ -80,14 +80,14 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           {/* Visited badge */}
           {reel.visited && (
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
-              <span style={{ color: "#7eff50", fontSize: 28 }}>★</span>
-              <span style={{ color: "#7eff50", fontSize: 20 }}>방문/구매 완료</span>
+              <span style={{ color: "#F2B33D", fontSize: 28 }}>★</span>
+              <span style={{ color: "#F2B33D", fontSize: 20 }}>방문/구매 완료</span>
             </div>
           )}
 
           {/* Branding */}
           <div style={{ display: "flex", alignItems: "center", marginTop: "auto" }}>
-            <span style={{ color: "#a78bfa", fontSize: 32, fontWeight: 700 }}>Trovely</span>
+            <span style={{ color: "#DCE6DC", fontSize: 32, fontWeight: 700 }}>Trovely</span>
           </div>
         </div>
       </div>

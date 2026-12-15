@@ -192,7 +192,7 @@ export function ReelGrid({
   };
 
   const gridOf = (list: ReelWithRelations[]) => (
-    <div className="grid grid-cols-2 gap-3.5">
+    <div className="grid grid-cols-2 gap-x-3 gap-y-5">
       {list.map((reel) => (
         <ReelCard key={reel.id} reel={reel} />
       ))}
@@ -218,7 +218,7 @@ export function ReelGrid({
             type="button"
             onClick={() => loadSimilar()}
             disabled={similar.status === "loading"}
-            className="flex h-12 w-full items-center justify-center gap-1 rounded-xl border border-gray-700 text-sm text-purple-200 disabled:opacity-60"
+            className="flex h-12 w-full items-center justify-center gap-1 rounded-xl border border-gray-700 text-sm text-brand disabled:opacity-60"
           >
             {similar.status === "loading" ? SIMILAR_LOADING : SIMILAR_MORE_BUTTON}
           </button>
@@ -257,7 +257,7 @@ export function ReelGrid({
   return (
     <>
       <div className={showSimilarButton ? "px-6 pb-3" : "px-6 pb-6"}>
-        <div className="grid grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5">
           {reels.map((reel, index) => (
             <ReelCard key={reel.id} reel={reel} priority={index < 2} />
           ))}

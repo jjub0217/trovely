@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         <Link href="/" className="text-xs text-gray-500 hover:text-gray-300">
           ← Trovely로 돌아가기
         </Link>
-        <h1 className="text-2xl font-bold text-purple-100">개인정보 처리방침</h1>
+        <h1 className="text-2xl font-bold text-gray-100">개인정보 처리방침</h1>
         <p className="text-sm text-gray-400">
           Trovely는 이용자의 개인정보를 어떤 목적으로 어떻게 처리하는지 알리기 위해 이 방침을 공개합니다.
         </p>

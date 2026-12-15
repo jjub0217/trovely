@@ -98,7 +98,7 @@ export function WithdrawalsClient({
                       onClick={() => goToPage(p)}
                       className={`w-8 h-8 rounded text-sm transition-colors ${
                         p === page
-                          ? "bg-purple-600 text-white"
+                          ? "bg-brand text-brand-ink"
                           : "hover:bg-gray-700 text-gray-400"
                       }`}
                     >

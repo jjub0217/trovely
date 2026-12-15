@@ -124,12 +124,12 @@ export function UsersClient({
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="이메일 검색..."
-            className="w-full pl-9 pr-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500"
+            className="w-full pl-9 pr-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand"
           />
         </div>
         <button
           type="submit"
-          className="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg text-sm font-medium transition-colors cursor-pointer"
+          className="px-4 py-2 bg-brand text-brand-ink hover:bg-brand/90 rounded-lg text-sm font-medium transition-colors cursor-pointer"
         >
           검색
         </button>
@@ -157,7 +157,7 @@ export function UsersClient({
             onClick={() => handleStatusChange(opt.value)}
             className={`px-3 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
               status === opt.value
-                ? "bg-purple-600 text-white"
+                ? "bg-brand text-brand-ink"
                 : "bg-gray-800 text-gray-400 border border-gray-700 hover:text-gray-200"
             }`}
           >
@@ -205,7 +205,7 @@ export function UsersClient({
                   <td className="px-4 py-3 text-center">
                     <span className={`px-2 py-0.5 rounded-full text-xs ${
                       user.isAdmin
-                        ? "bg-purple-600/20 text-purple-400"
+                        ? "bg-brand/10 text-brand"
                         : "bg-gray-600/20 text-gray-400"
                     }`}>
                       {user.isAdmin ? "관리자" : "일반"}
@@ -281,7 +281,7 @@ export function UsersClient({
                         onClick={() => goToPage(p)}
                         className={`w-8 h-8 rounded text-sm transition-colors ${
                           p === page
-                            ? "bg-purple-600 text-white"
+                            ? "bg-brand text-brand-ink"
                             : "hover:bg-gray-700 text-gray-400"
                         }`}
                       >
